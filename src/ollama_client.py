@@ -57,6 +57,20 @@ def strip_thinking_and_extract_json(raw_text: str) -> str:
     return cleaned
 
 
+def _compact_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Strip verbose descriptions/titles to keep local VLM prompt token counts small and fast."""
+    drop_keys = {"title", "description", "additionalProperties"}
+    if isinstance(schema, dict):
+        return {
+            k: _compact_schema(v)
+            for k, v in schema.items()
+            if k not in drop_keys
+        }
+    if isinstance(schema, list):
+        return [_compact_schema(item) for item in schema]
+    return schema
+
+
 class LocalOllamaClient:
     """Minimal, dependency-free local Ollama client using stdlib urllib."""
 
@@ -119,7 +133,11 @@ class LocalOllamaClient:
     ) -> tuple[T, float]:
         """Call Ollama /api/chat with fast JSON mode + strict Pydantic validation."""
         images_b64 = [encode_image_base64(p) for p in (image_paths or [])]
-        schema_json = json.dumps(response_model.model_json_schema(), ensure_ascii=False)
+        schema_json = json.dumps(
+            _compact_schema(response_model.model_json_schema()),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
         full_system = (
             f"{system_prompt.strip()}\n\n"
             "Return a single valid JSON object matching this JSON Schema "
@@ -151,6 +169,7 @@ class LocalOllamaClient:
                 "options": {
                     "temperature": temperature,
                     "num_predict": token_budget,
+                    "num_ctx": 8192,
                 },
             }
             if self.think:

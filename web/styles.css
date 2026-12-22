@@ -613,6 +613,19 @@ code, pre {
 
 .m3-snackbar.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+/* Static Snapshot Viewer Mode (GitHub Pages — Results Only) */
+body.static-viewer .m3-shell {
+  grid-template-columns: 1fr;
+  max-width: 1280px;
+}
+
+body.static-viewer .m3-panel-left,
+body.static-viewer #btnPinMode,
+body.static-viewer #ffmpegPill,
+body.static-viewer [data-mobile-view="config"] {
+  display: none !important;
+}
+
 /* Material 3 Mobile Bottom Navigation Bar + iPhone Safari Optimizations */
 .m3-bottom-nav {
   display: none;

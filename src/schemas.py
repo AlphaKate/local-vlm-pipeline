@@ -206,7 +206,7 @@ def _normalize_bbox(value: Any) -> list[int] | None:
 
 
 class DetectedObject(BaseModel):
-    label: str = Field(..., description="Short object label e.g. white sedan, red bus, pedestrian")
+    label: str = Field(default="object", description="Short object label e.g. white sedan, red bus, pedestrian")
     category: Literal["vehicle", "pedestrian", "traffic_signal", "other"] = "other"
     color: str = Field(default="", description="Primary visible color if applicable")
     maneuver: str = Field(
@@ -246,11 +246,11 @@ class DetectedObject(BaseModel):
 
 class TrafficViolation(BaseModel):
     violation_type: str = Field(
-        ...,
+        default="possible_violation",
         description="Type of directly observed traffic violation e.g. crosswalk_obstruction, red_light_run, illegal_turn",
     )
-    vehicle_description: str = Field(..., description="Visible description of the involved vehicle")
-    evidence: str = Field(..., description="Strictly observable visual evidence in this frame")
+    vehicle_description: str = Field(default="vehicle", description="Visible description of the involved vehicle")
+    evidence: str = Field(default="", description="Strictly observable visual evidence in this frame")
     confidence: Literal["low", "medium", "high"] = "low"
     bbox_1000: list[int] | None = Field(
         default=None,
@@ -270,9 +270,9 @@ class TrafficViolation(BaseModel):
 
 
 class TrackedTargetMatch(BaseModel):
-    track_id: str = Field(..., description="Persistent track ID such as TRK-1")
-    description: str = Field(..., description="Consistent visual description (color, vehicle type)")
-    matched_criteria: str = Field(..., description="Why this object matches or continues the target track")
+    track_id: str = Field(default="", description="Persistent track ID such as TRK-1")
+    description: str = Field(default="tracked vehicle", description="Consistent visual description (color, vehicle type)")
+    matched_criteria: str = Field(default="", description="Why this object matches or continues the target track")
     status: Literal["newly_matched", "continuing", "exited"] = "continuing"
     maneuver: str = Field(default="unknown")
     bbox_1000: list[int] | None = Field(
@@ -304,7 +304,7 @@ class FunctionalMapResponse(BaseModel):
         default_factory=list,
         description="Answers or findings matching the user's custom functional request",
     )
-    frame_summary: str = Field(..., description="Concise 1-2 sentence factual summary for this frame")
+    frame_summary: str = Field(default="", description="Concise 1-2 sentence factual summary for this frame")
     uncertainties: list[str] = Field(default_factory=list)
 
     @field_validator("vehicle_count", "pedestrian_count", mode="before")

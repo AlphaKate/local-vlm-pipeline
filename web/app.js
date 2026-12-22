@@ -1,7 +1,10 @@
 /* Local VLM Studio — Interactive Material 3 Frontend */
 
+const IS_STATIC = Boolean(window.STATIC_SNAPSHOT);
+
 const state = {
   data: null,
+  staticMode: IS_STATIC,
   sourceType: "video",
   analysisType: "story",
   storyMode: "story",
@@ -44,12 +47,35 @@ async function apiPost(url, payload) {
   return data;
 }
 
+function frameImgUrl(frame) {
+  const base = state.staticMode ? "./frames" : "/frames";
+  return `${base}/${frame.file}?v=${(frame.sha256 || "").slice(0, 6)}`;
+}
+
+function outputFileUrl(jsonFile) {
+  return state.staticMode ? `./data/outputs/${jsonFile}` : `/api/output/${jsonFile}`;
+}
+
 /* ---------- State Hydration ---------- */
 
 async function refreshState() {
   try {
-    const data = await apiGet("/api/state");
+    let data;
+    if (state.staticMode) {
+      data = await apiGet("./data/state.json");
+    } else {
+      try {
+        data = await apiGet("/api/state");
+      } catch (_) {
+        state.staticMode = true;
+        data = await apiGet("./data/state.json");
+      }
+    }
     state.data = data;
+    if (state.staticMode || data.static_snapshot) {
+      state.staticMode = true;
+      document.body.classList.add("static-viewer");
+    }
     if (data.version && $("versionBadge")) {
       $("versionBadge").textContent = `v${data.version}`;
     }
@@ -60,17 +86,25 @@ async function refreshState() {
     renderOutputsSelector(data.outputs);
     renderJobStatus(data.job);
 
-    if (data.job && data.job.running) {
+    if (!state.staticMode && data.job && data.job.running) {
       startPollingJob();
     }
   } catch (err) {
-    showSnackbar(`Failed to reach local server: ${err.message}`);
+    showSnackbar(`Failed to load studio state: ${err.message}`);
   }
 }
 
 function renderHealth(health) {
   const pill = $("privacyPill");
   const txt = $("ollamaStatusText");
+  if (state.staticMode) {
+    pill.className = "m3-status-chip m3-status-chip--ok";
+    const stamp = state.data && state.data.snapshot_created_at
+      ? new Date(state.data.snapshot_created_at).toLocaleString()
+      : "Snapshot";
+    txt.textContent = `Results Viewer · Updated ${stamp}`;
+    return;
+  }
   if (health.ollama_ok) {
     pill.className = "m3-status-chip m3-status-chip--ok";
     txt.textContent = `100% Local · Ollama (${health.models.length} models)`;
@@ -211,7 +245,7 @@ function renderFilmstrip() {
     const ts = f.timestamp_sec !== null && f.timestamp_sec !== undefined ? `${f.timestamp_sec.toFixed(1)}s` : `#${f.frame_id}`;
     const badge = fObs ? `🚗${fObs.vehicle_count} 🚶${fObs.pedestrian_count}` : f.frame_id;
     thumb.innerHTML = `
-      <img src="/frames/${f.file}?v=${f.sha256.slice(0, 6)}" alt="Frame ${f.frame_id}" loading="lazy" />
+      <img src="${frameImgUrl(f)}" alt="Frame ${f.frame_id}" loading="lazy" />
       <div class="m3-thumb__meta"><span>${ts}</span><span>${badge}</span></div>
     `;
     thumb.addEventListener("click", () => {
@@ -236,7 +270,7 @@ function renderCurrentFrame() {
   $("emptyStage").classList.add("hidden");
   img.classList.remove("hidden");
   img.onload = () => drawOverlay();
-  img.src = `/frames/${frame.file}?v=${frame.sha256.slice(0, 6)}`;
+  img.src = frameImgUrl(frame);
 
   renderFrameInspector(frame);
   if (img.complete) drawOverlay();
@@ -554,7 +588,7 @@ function renderOutputsSelector(outputs) {
 async function loadSelectedReport(jsonFile) {
   if (!jsonFile) return;
   try {
-    const report = await apiGet(`/api/output/${jsonFile}`);
+    const report = await apiGet(outputFileUrl(jsonFile));
     state.currentReportJson = report;
     $("jsonViewer").textContent = JSON.stringify(report, null, 2);
 

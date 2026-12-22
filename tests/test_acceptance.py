@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 
 from config import APP_VERSION, DEFAULT_INTERVAL_SEC, VERSION_PATH, find_ffmpeg
 from gui_server import create_server
+from src.export_pages import export_static_pages
 from src.functional_stage import (
     load_functional_observations,
     run_functional_map_stage,
@@ -494,3 +495,53 @@ def test_gui_server_pin_protection() -> None:
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_export_static_pages_snapshot(tmp_path: Path) -> None:
+    src_dir = tmp_path / "imgs"
+    src_dir.mkdir()
+    _make_sample_image(src_dir / "1.png", (400, 300), "F1")
+
+    frames_dir = tmp_path / "work" / "frames"
+    manifest_path = tmp_path / "work" / "frames_manifest.json"
+    obs_path = tmp_path / "work" / "functional_observations.jsonl"
+    out_dir = tmp_path / "output"
+    docs_dir = tmp_path / "docs"
+
+    prepare_from_images(src_dir, frames_dir=frames_dir, manifest_path=manifest_path, max_side=512)
+    client = FakeFunctionalOllamaClient()
+    run_functional_map_stage(
+        client=client,
+        model="qwen2.5vl:3b",
+        frames_dir=frames_dir,
+        manifest_path=manifest_path,
+        observations_path=obs_path,
+        preset="urban_traffic",
+        track_criteria="vehicle turning right",
+    )
+    run_functional_reduce_stage(
+        client=client,
+        model="qwen2.5vl:3b",
+        observations_path=obs_path,
+        output_dir=out_dir,
+        output_name="demo_urban",
+    )
+
+    export_static_pages(
+        docs_dir=docs_dir,
+        frames_dir=frames_dir,
+        manifest_path=manifest_path,
+        story_obs_path=tmp_path / "none.jsonl",
+        func_obs_path=obs_path,
+        output_dir=out_dir,
+    )
+
+    assert (docs_dir / ".nojekyll").is_file()
+    assert (docs_dir / "index.html").is_file()
+    assert "window.STATIC_SNAPSHOT = true;" in (docs_dir / "index.html").read_text(encoding="utf-8")
+    assert (docs_dir / "frames" / "0001.jpg").is_file()
+    assert (docs_dir / "data" / "outputs" / "demo_urban.json").is_file()
+    state = json.loads((docs_dir / "data" / "state.json").read_text(encoding="utf-8"))
+    assert state["static_snapshot"] is True
+    assert state["version"] == APP_VERSION
+    assert len(state["functional_observations"]) == 1

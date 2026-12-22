@@ -350,10 +350,13 @@ def run_functional_map_stage(
                 "If a visible object matches this criteria, include it in tracked_targets with bbox_1000."
             )
         if active_tracks:
+            compact_tracks = [
+                f"{t['track_id']}: {t['description']} bbox={t['last_bbox']} ({t.get('maneuver', 'unknown')})"
+                for t in list(active_tracks.values())[:5]
+            ]
             prompt_parts.append(
-                "Previously marked targets from earlier frames — CONTINUE tracking them in this frame "
-                "with the SAME track_id and updated bbox_1000 if still visible (or status='exited' if gone):\n"
-                + json.dumps(list(active_tracks.values()), indent=2)
+                "Previously marked targets — CONTINUE tracking them with the SAME track_id and updated bbox_1000 "
+                "(or status='exited' if gone):\n" + "\n".join(compact_tracks)
             )
 
         msg = f"[functional-map] ({idx}/{total}) Inspecting frame {frame.frame_id} with {model}..."

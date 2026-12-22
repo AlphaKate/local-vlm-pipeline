@@ -27,6 +27,7 @@ from config import (
     load_runtime_config,
 )
 from gui_server import serve_gui
+from src.export_pages import export_static_pages
 from src.functional_stage import (
     FUNCTIONAL_PRESETS,
     run_functional_map_stage,
@@ -63,6 +64,11 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
 def _cmd_gui(args: argparse.Namespace) -> int:
     serve_gui(host=args.host, port=args.port, ollama_url=args.ollama_url, pin=args.pin)
+    return 0
+
+
+def _cmd_export_pages(args: argparse.Namespace) -> int:
+    export_static_pages(max_frames=args.max_frames)
     return 0
 
 
@@ -283,6 +289,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_gui.add_argument("--port", type=int, default=DEFAULT_GUI_PORT)
     p_gui.add_argument("--pin", default=None, help="Optional PIN passcode to protect remote/LAN access")
     p_gui.set_defaults(func=_cmd_gui)
+
+    # export-pages
+    p_exp = sub.add_parser("export-pages", help="Export static Material 3 Results Viewer to docs/ for GitHub Pages.")
+    p_exp.add_argument("--max-frames", type=int, default=None, help="Optional max number of frames to include in docs/frames/")
+    p_exp.set_defaults(func=_cmd_export_pages)
 
     # fetch-youtube
     p_yt = sub.add_parser("fetch-youtube", help="Download a public YouTube video/clip locally to input/videos/.")

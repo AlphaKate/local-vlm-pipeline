@@ -3,6 +3,12 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.3.0] - 2026-12-22
+### Added
+- Static Results Viewer mode for GitHub Pages (`src/export_pages.py` and `pipeline.py export-pages`) exporting `docs/` with relative asset paths, `.nojekyll`, frames, observations, and validated JSON reports.
+- Automatic `STATIC_SNAPSHOT` detection in `web/app.js` & `web/styles.css` presenting a clean read-only Google Material 3 mobile/desktop results studio (Frames + Tracking Canvas, KPI Insights Dashboard, and JSON Viewer) with zero backend calls required.
+- Live Urban Traffic Monitor 1fps sample analysis exported to `docs/` for iPhone viewing via GitHub Pages.
+
 ## [v1.2.0] - 2026-12-22
 ### Added
 - Mobile & iPhone Safari UX optimization: Material 3 bottom navigation bar (`Setup`, `Frames`, `Insights`, `JSON`), safe-area insets for iPhone notch/home bar, 44px touch targets, 16px inputs to prevent iOS auto-zoom, and "Add to Home Screen" web-app meta tags.
