@@ -3,6 +3,11 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.5.0] - 2026-12-22
+### Added
+- Added third analyzed video to the preserved multi-video database: **Dubai Road Sky View** (`m3jxoEXnAxQ`, 1fps frames, local Map-Reduce English story & validated JSON, clickable YouTube source URL in GUI).
+- Updated GitHub Pages static Results Viewer (`docs/`) with all 3 preserved videos selectable side-by-side.
+
 ## [v1.4.1] - 2026-12-22
 ### Fixed
 - Read `run_meta.json` with `utf-8-sig` in `src/export_pages.py` so both preserved videos display their exact titles and clickable YouTube source URLs cleanly on GitHub Pages.

@@ -1,7 +1,7 @@
 {
   "static_snapshot": true,
-  "snapshot_created_at": "2026-12-22T04:29:41.612476+00:00",
-  "version": "1.4.1",
+  "snapshot_created_at": "2026-12-22T04:47:36.457655+00:00",
+  "version": "1.5.0",
   "health": {
     "ollama_ok": true,
     "ollama_url": "static-snapshot",
@@ -31,6 +31,660 @@
     "images_count": 0
   },
   "runs": [
+    {
+      "run_id": "m3jxoEXnAxQ_dubai_road",
+      "title": "Dubai Road Sky View (Aerial Short, 1fps)",
+      "source_url": "https://youtube.com/shorts/m3jxoEXnAxQ?si=w0qXKpVaE3yDcZHO",
+      "interval_sec": 1.0,
+      "manifest": {
+        "source_type": "video",
+        "source": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+        "interval_sec": 1.0,
+        "max_side": 640,
+        "frame_count": 16,
+        "frames": [
+          {
+            "frame_id": "0001",
+            "file": "0001.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 0.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "25505d7d6284ca55409eb4c4c13513328b61ce1fefc032fbd815c9feda9ec7d2"
+          },
+          {
+            "frame_id": "0002",
+            "file": "0002.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 1.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "01dd03e8506761a170b4ca080363da273c6df6fc5549875dc6a9daf1653b4373"
+          },
+          {
+            "frame_id": "0003",
+            "file": "0003.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 2.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "e37ade88c07efc63dd9f7aee9d72656f294135784d992cb4de953061287d6d91"
+          },
+          {
+            "frame_id": "0004",
+            "file": "0004.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 3.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "83da3e12c92d7207e62f44192717bdeddc8ad5a515eb9e32d7d43dcc1897f1be"
+          },
+          {
+            "frame_id": "0005",
+            "file": "0005.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 4.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "6b1882b99ca64e2abf7e497343266f23986384b1e73996495e5228ab01e377e3"
+          },
+          {
+            "frame_id": "0006",
+            "file": "0006.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 5.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "93c06d523d2c7511eee6ac0019c4d275dcce4dab0b45f3e150840318c905a551"
+          },
+          {
+            "frame_id": "0007",
+            "file": "0007.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 6.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "f4d6c6e4781ef8804453a2f722e788b2a0d57dafa8c809cf1dae804d33567fbd"
+          },
+          {
+            "frame_id": "0008",
+            "file": "0008.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 7.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "f80088798fc0e90fdfcfee6df6a63d633248a509f576e3e42382e5b995cd3110"
+          },
+          {
+            "frame_id": "0009",
+            "file": "0009.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 8.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "00a6e664f997f4644f4dbca74220b87f6555b71e93b043eab4aad15e3f8bbc97"
+          },
+          {
+            "frame_id": "0010",
+            "file": "0010.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 9.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "a020b0785368643821366ce657e747efe3b79844ea62368091b442a30f32c166"
+          },
+          {
+            "frame_id": "0011",
+            "file": "0011.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 10.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "91473d02df69fd7f460c67c848e18832b097527a39a9efe66ccd0e95f5d7a99d"
+          },
+          {
+            "frame_id": "0012",
+            "file": "0012.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 11.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "acd9cf17fe73471204a82dd746f29328f24b006346fea463ec1bc5e7263688d2"
+          },
+          {
+            "frame_id": "0013",
+            "file": "0013.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 12.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "fbc858e5e20939c186d0c7d8cf47065ee471dd6e6d8d843a4ef054a5ea415d16"
+          },
+          {
+            "frame_id": "0014",
+            "file": "0014.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 13.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "1f5bb62ef397540102c257a4b9337ab58bded16ae517c4accb176f08db126be4"
+          },
+          {
+            "frame_id": "0015",
+            "file": "0015.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 14.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "226ebc40ae4ca25efc4332bd140e92ea80935a2a414e0a085da82ec2e4fba52a"
+          },
+          {
+            "frame_id": "0016",
+            "file": "0016.jpg",
+            "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
+            "timestamp_sec": 15.0,
+            "width": 360,
+            "height": 640,
+            "sha256": "34816197217c2d84819d32572d06b4556d41169fc4d1ccd1c695f440659d6357"
+          }
+        ]
+      },
+      "story_observations": [
+        {
+          "setting": "cityscape",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "intersections",
+            "roads",
+            "skyscrapers",
+            "green spaces",
+            "sky"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a panoramic view of a city with numerous high-rise buildings, intersections, and roads, with a clear sky above.",
+          "uncertainties": [
+            "The exact location of the city is not identifiable.",
+            "The visibility of the text on the buildings is unclear."
+          ],
+          "item_key": "frame:0001:25505d7d",
+          "frame_ids": [
+            "0001"
+          ],
+          "files": [
+            "0001.jpg"
+          ],
+          "timestamps_sec": [
+            0.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 57.28,
+          "created_at": "2026-12-22T04:32:26.821976+00:00"
+        },
+        {
+          "setting": "cityscape",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "intersections",
+            "roads",
+            "sky"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a cityscape with tall buildings and multiple road intersections.",
+          "uncertainties": [],
+          "item_key": "frame:0002:01dd03e8",
+          "frame_ids": [
+            "0002"
+          ],
+          "files": [
+            "0002.jpg"
+          ],
+          "timestamps_sec": [
+            1.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 53.82,
+          "created_at": "2026-12-22T04:33:20.649359+00:00"
+        },
+        {
+          "setting": "cityscape",
+          "subjects": [],
+          "objects": [
+            "tall building",
+            "highway",
+            "park",
+            "skyscraper",
+            "road"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a cityscape with a tall building, a park, and a highway.",
+          "uncertainties": [],
+          "item_key": "frame:0003:e37ade88",
+          "frame_ids": [
+            "0003"
+          ],
+          "files": [
+            "0003.jpg"
+          ],
+          "timestamps_sec": [
+            2.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 54.97,
+          "created_at": "2026-12-22T04:34:15.620552+00:00"
+        },
+        {
+          "setting": "cityscape with modern buildings and infrastructure",
+          "subjects": [],
+          "objects": [
+            "tall skyscraper",
+            "wide roads",
+            "green spaces",
+            "distant buildings",
+            "overhead view"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a modern cityscape with a prominent skyscraper and extensive road infrastructure.",
+          "uncertainties": [],
+          "item_key": "frame:0004:83da3e12",
+          "frame_ids": [
+            "0004"
+          ],
+          "files": [
+            "0004.jpg"
+          ],
+          "timestamps_sec": [
+            3.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 54.81,
+          "created_at": "2026-12-22T04:35:10.439495+00:00"
+        },
+        {
+          "setting": "cityscape",
+          "subjects": [],
+          "objects": [
+            "tall buildings",
+            "skyscrapers",
+            "roadways",
+            "green spaces",
+            "distant structures"
+          ],
+          "actions": [
+            "visibility",
+            "movement",
+            "construction"
+          ],
+          "visible_text": [
+            "visible_text is not present in the image"
+          ],
+          "factual_summary": "The image shows a panoramic view of a city with tall buildings, roads, and distant structures.",
+          "uncertainties": [
+            "uncertainty is not present in the image"
+          ],
+          "item_key": "frame:0005:6b1882b9",
+          "frame_ids": [
+            "0005"
+          ],
+          "files": [
+            "0005.jpg"
+          ],
+          "timestamps_sec": [
+            4.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 58.36,
+          "created_at": "2026-12-22T04:36:08.803274+00:00"
+        },
+        {
+          "setting": "cityscape view from a high-rise building",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "road",
+            "stadium",
+            "skyscrapers",
+            "city skyline"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a panoramic view of a city with modern skyscrapers and a large stadium in the center.",
+          "uncertainties": [
+            "fog or haze in the distance",
+            "possible reflections or distortions in the window"
+          ],
+          "item_key": "frame:0006:93c06d52",
+          "frame_ids": [
+            "0006"
+          ],
+          "files": [
+            "0006.jpg"
+          ],
+          "timestamps_sec": [
+            5.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 57.25,
+          "created_at": "2026-12-22T04:37:06.053995+00:00"
+        },
+        {
+          "setting": "cityscape with a tall building",
+          "subjects": [],
+          "objects": [
+            "tall building",
+            "road",
+            "bridge",
+            "building",
+            "sky"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "A tall building stands prominently in the cityscape, with a bridge and road visible in the foreground.",
+          "uncertainties": [
+            "no specific text visible",
+            "no people or animals visible"
+          ],
+          "item_key": "frame:0007:f4d6c6e4",
+          "frame_ids": [
+            "0007"
+          ],
+          "files": [
+            "0007.jpg"
+          ],
+          "timestamps_sec": [
+            6.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 55.75,
+          "created_at": "2026-12-22T04:38:01.808376+00:00"
+        },
+        {
+          "setting": "cityscape",
+          "subjects": [],
+          "objects": [
+            "high-rise building",
+            "interchange",
+            "road",
+            "green space",
+            "skyscrapers",
+            "city skyline"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a modern cityscape with a prominent high-rise building and an intricate interchange with multiple roads and green spaces.",
+          "uncertainties": [],
+          "item_key": "frame:0008:f8008879",
+          "frame_ids": [
+            "0008"
+          ],
+          "files": [
+            "0008.jpg"
+          ],
+          "timestamps_sec": [
+            7.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 55.37,
+          "created_at": "2026-12-22T04:38:57.182827+00:00"
+        },
+        {
+          "setting": "urban cityscape",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "interchange",
+            "road",
+            "sky"
+          ],
+          "actions": [
+            "no visible actions"
+          ],
+          "visible_text": [],
+          "factual_summary": "The image shows a cityscape with numerous high-rise buildings and a complex interchange of roads.",
+          "uncertainties": [],
+          "item_key": "frame:0009:00a6e664",
+          "frame_ids": [
+            "0009"
+          ],
+          "files": [
+            "0009.jpg"
+          ],
+          "timestamps_sec": [
+            8.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 55.86,
+          "created_at": "2026-12-22T04:39:53.045510+00:00"
+        },
+        {
+          "setting": "urban cityscape",
+          "subjects": [],
+          "objects": [
+            "highway",
+            "building",
+            "sky"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a modern city with a complex network of highways and tall buildings.",
+          "uncertainties": [],
+          "item_key": "frame:0010:a020b078",
+          "frame_ids": [
+            "0010"
+          ],
+          "files": [
+            "0010.jpg"
+          ],
+          "timestamps_sec": [
+            9.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 53.15,
+          "created_at": "2026-12-22T04:40:46.198315+00:00"
+        },
+        {
+          "setting": "urban cityscape with modern buildings and complex road infrastructure",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "interchange",
+            "roadways",
+            "green spaces",
+            "skyscrapers",
+            "overhead cables",
+            "cloudy sky"
+          ],
+          "actions": [
+            "traffic moving",
+            "construction or maintenance work",
+            "weather conditions"
+          ],
+          "visible_text": [],
+          "factual_summary": "The image shows a modern city with a complex road interchange and surrounding high-rise buildings under a cloudy sky.",
+          "uncertainties": [
+            "exact location",
+            "time of day",
+            "weather conditions"
+          ],
+          "item_key": "frame:0011:91473d02",
+          "frame_ids": [
+            "0011"
+          ],
+          "files": [
+            "0011.jpg"
+          ],
+          "timestamps_sec": [
+            10.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 59.66,
+          "created_at": "2026-12-22T04:41:45.866209+00:00"
+        },
+        {
+          "setting": "cityscape with modern buildings and a complex road intersection",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "interchange",
+            "road",
+            "green space",
+            "sky"
+          ],
+          "actions": [
+            "traffic",
+            "construction"
+          ],
+          "visible_text": [],
+          "factual_summary": "The image shows a modern cityscape with a complex road intersection and high-rise buildings, suggesting a bustling urban environment.",
+          "uncertainties": [
+            "weather conditions",
+            "specific landmarks"
+          ],
+          "item_key": "frame:0012:acd9cf17",
+          "frame_ids": [
+            "0012"
+          ],
+          "files": [
+            "0012.jpg"
+          ],
+          "timestamps_sec": [
+            11.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 57.57,
+          "created_at": "2026-12-22T04:42:43.444089+00:00"
+        },
+        {
+          "setting": "urban landscape with modern buildings and a complex road intersection",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "interchange",
+            "road",
+            "sky",
+            "clouds"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a modern cityscape with a complex road intersection and high-rise buildings.",
+          "uncertainties": [],
+          "item_key": "frame:0013:fbc858e5",
+          "frame_ids": [
+            "0013"
+          ],
+          "files": [
+            "0013.jpg"
+          ],
+          "timestamps_sec": [
+            12.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 55.07,
+          "created_at": "2026-12-22T04:43:38.515338+00:00"
+        },
+        {
+          "setting": "urban landscape",
+          "subjects": [],
+          "objects": [
+            "high-rise buildings",
+            "interchange",
+            "roadways",
+            "green spaces",
+            "skyscrapers",
+            "cloudy sky"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a panoramic view of a city with tall buildings, a roundabout, and a cloudy sky.",
+          "uncertainties": [],
+          "item_key": "frame:0014:1f5bb62e",
+          "frame_ids": [
+            "0014"
+          ],
+          "files": [
+            "0014.jpg"
+          ],
+          "timestamps_sec": [
+            13.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 56.38,
+          "created_at": "2026-12-22T04:44:34.902044+00:00"
+        },
+        {
+          "setting": "cityscape with a tall building and a stadium",
+          "subjects": [],
+          "objects": [
+            "tall building",
+            "stadium",
+            "highway",
+            "road"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a cityscape with a prominent tall building and a stadium in the background, with a highway and roads in the foreground.",
+          "uncertainties": [],
+          "item_key": "frame:0015:226ebc40",
+          "frame_ids": [
+            "0015"
+          ],
+          "files": [
+            "0015.jpg"
+          ],
+          "timestamps_sec": [
+            14.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 55.99,
+          "created_at": "2026-12-22T04:45:30.895095+00:00"
+        },
+        {
+          "setting": "cityscape",
+          "subjects": [],
+          "objects": [
+            "tall buildings",
+            "highway",
+            "stadium",
+            "skyscrapers",
+            "cloudy sky"
+          ],
+          "actions": [],
+          "visible_text": [],
+          "factual_summary": "The image shows a panoramic view of a city with tall buildings, a stadium, and a highway, all under a cloudy sky.",
+          "uncertainties": [],
+          "item_key": "frame:0016:34816197",
+          "frame_ids": [
+            "0016"
+          ],
+          "files": [
+            "0016.jpg"
+          ],
+          "timestamps_sec": [
+            15.0
+          ],
+          "model": "qwen2.5vl:3b",
+          "elapsed_sec": 55.75,
+          "created_at": "2026-12-22T04:46:26.653915+00:00"
+        }
+      ],
+      "functional_observations": [],
+      "outputs": [
+        {
+          "name": "dubai_road_story",
+          "json_file": "dubai_road_story.json",
+          "md_file": "dubai_road_story.md",
+          "analysis_type": "story",
+          "mode": "story",
+          "title": "Visual Sequence Summary",
+          "created_at": "2026-12-22T04:47:36.316682+00:00"
+        }
+      ]
+    },
     {
       "run_id": "UvQiPkycrBs_road_aerial",
       "title": "Watch This Road From Above (Aerial Short, 1fps)",
@@ -1722,185 +2376,177 @@
   ],
   "manifest": {
     "source_type": "video",
-    "source": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+    "source": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
     "interval_sec": 1.0,
     "max_side": 640,
-    "frame_count": 17,
+    "frame_count": 16,
     "frames": [
       {
         "frame_id": "0001",
         "file": "0001.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 0.0,
         "width": 360,
         "height": 640,
-        "sha256": "3c419708edb4f4ef361c67e03e2fe9ff3adb352616c13767fcefb88643d4be88"
+        "sha256": "25505d7d6284ca55409eb4c4c13513328b61ce1fefc032fbd815c9feda9ec7d2"
       },
       {
         "frame_id": "0002",
         "file": "0002.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 1.0,
         "width": 360,
         "height": 640,
-        "sha256": "470f4ea54617a9bb1c6d5b8fd17c7ae5a524f42984b9b534df16684b133021cd"
+        "sha256": "01dd03e8506761a170b4ca080363da273c6df6fc5549875dc6a9daf1653b4373"
       },
       {
         "frame_id": "0003",
         "file": "0003.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 2.0,
         "width": 360,
         "height": 640,
-        "sha256": "b249f614fa7f08f90424069f63dcfd294f808c5e684454020edd096addd96a9c"
+        "sha256": "e37ade88c07efc63dd9f7aee9d72656f294135784d992cb4de953061287d6d91"
       },
       {
         "frame_id": "0004",
         "file": "0004.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 3.0,
         "width": 360,
         "height": 640,
-        "sha256": "2fbf7519fcfbc5b52a5fa6b10af51f5fa057796153f4b002fb8a08510eeb1c73"
+        "sha256": "83da3e12c92d7207e62f44192717bdeddc8ad5a515eb9e32d7d43dcc1897f1be"
       },
       {
         "frame_id": "0005",
         "file": "0005.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 4.0,
         "width": 360,
         "height": 640,
-        "sha256": "081f076485856d4871eb06ee8e0fa267099ce4752826b96bcb72134f99c01194"
+        "sha256": "6b1882b99ca64e2abf7e497343266f23986384b1e73996495e5228ab01e377e3"
       },
       {
         "frame_id": "0006",
         "file": "0006.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 5.0,
         "width": 360,
         "height": 640,
-        "sha256": "eaf1b9ecdad9f671c5a889bdb7a10aad557cf4690363cccfaabf60847247bb3f"
+        "sha256": "93c06d523d2c7511eee6ac0019c4d275dcce4dab0b45f3e150840318c905a551"
       },
       {
         "frame_id": "0007",
         "file": "0007.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 6.0,
         "width": 360,
         "height": 640,
-        "sha256": "221af639edd0df40a5fae83b0396cabff6b12ac463561e37e3aa7b7000ec5e40"
+        "sha256": "f4d6c6e4781ef8804453a2f722e788b2a0d57dafa8c809cf1dae804d33567fbd"
       },
       {
         "frame_id": "0008",
         "file": "0008.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 7.0,
         "width": 360,
         "height": 640,
-        "sha256": "2414b273729271549b9f88d6122d0f400cd9108c1324830dd820599112f66118"
+        "sha256": "f80088798fc0e90fdfcfee6df6a63d633248a509f576e3e42382e5b995cd3110"
       },
       {
         "frame_id": "0009",
         "file": "0009.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 8.0,
         "width": 360,
         "height": 640,
-        "sha256": "07f844bee12adec4f0c44add1e83faafcd22d2e92d411cf5ca2155f2aea7d935"
+        "sha256": "00a6e664f997f4644f4dbca74220b87f6555b71e93b043eab4aad15e3f8bbc97"
       },
       {
         "frame_id": "0010",
         "file": "0010.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 9.0,
         "width": 360,
         "height": 640,
-        "sha256": "7added6020de24be10c67440f330c3b5f1917e11eb9f13f0cf2fa7fa002139ec"
+        "sha256": "a020b0785368643821366ce657e747efe3b79844ea62368091b442a30f32c166"
       },
       {
         "frame_id": "0011",
         "file": "0011.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 10.0,
         "width": 360,
         "height": 640,
-        "sha256": "bb18f12b1fbfbcb9a5c3e0315254bf92fc44ce593d7c0e0c2cbf56d89fabd871"
+        "sha256": "91473d02df69fd7f460c67c848e18832b097527a39a9efe66ccd0e95f5d7a99d"
       },
       {
         "frame_id": "0012",
         "file": "0012.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 11.0,
         "width": 360,
         "height": 640,
-        "sha256": "8c6971b6bcdef1b43ccd5637f62cebb5cab7335aef08a190dc99b11360114cef"
+        "sha256": "acd9cf17fe73471204a82dd746f29328f24b006346fea463ec1bc5e7263688d2"
       },
       {
         "frame_id": "0013",
         "file": "0013.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 12.0,
         "width": 360,
         "height": 640,
-        "sha256": "42852887c3c2844c1312f3612b408a653af138ac508ed82a57c0866552d2a5b6"
+        "sha256": "fbc858e5e20939c186d0c7d8cf47065ee471dd6e6d8d843a4ef054a5ea415d16"
       },
       {
         "frame_id": "0014",
         "file": "0014.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 13.0,
         "width": 360,
         "height": 640,
-        "sha256": "ab589fa9bce1be6b97ed5589b27431e307b77be57519f0d55e4f846a8f69b503"
+        "sha256": "1f5bb62ef397540102c257a4b9337ab58bded16ae517c4accb176f08db126be4"
       },
       {
         "frame_id": "0015",
         "file": "0015.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 14.0,
         "width": 360,
         "height": 640,
-        "sha256": "766615204c0e8ece5c3cca1a7b4234bafa2f9a7134228f863d9dca9727fb6059"
+        "sha256": "226ebc40ae4ca25efc4332bd140e92ea80935a2a414e0a085da82ec2e4fba52a"
       },
       {
         "frame_id": "0016",
         "file": "0016.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
+        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\m3jxoEXnAxQ_dubai_road_sky_view.mp4",
         "timestamp_sec": 15.0,
         "width": 360,
         "height": 640,
-        "sha256": "75a50e2e096b5d0f13e26c2f84066935ee5fd1a331f865aff0f846e6b2508e45"
-      },
-      {
-        "frame_id": "0017",
-        "file": "0017.jpg",
-        "source_path": "C:\\Users\\KatyMB\\.gemini\\antigravity\\scratch\\local-vlm-pipeline\\input\\videos\\UvQiPkycrBs_watch_this_road_from_above_aerial_view_aerialvie.mp4",
-        "timestamp_sec": 16.0,
-        "width": 360,
-        "height": 640,
-        "sha256": "99505fb3d00a5da540dd82091f0a1d25abca689f90c28084435a79f10f459dec"
+        "sha256": "34816197217c2d84819d32572d06b4556d41169fc4d1ccd1c695f440659d6357"
       }
     ]
   },
   "story_observations": [
     {
-      "setting": "highway with multiple lanes",
+      "setting": "cityscape",
       "subjects": [],
       "objects": [
-        "road",
-        "cars",
-        "trees",
-        "buildings",
-        "overhead cables"
+        "high-rise buildings",
+        "intersections",
+        "roads",
+        "skyscrapers",
+        "green spaces",
+        "sky"
       ],
       "actions": [],
-      "visible_text": [
-        "WATCH THIS ROAD FROM",
-        "ABOVE 👀"
+      "visible_text": [],
+      "factual_summary": "The image shows a panoramic view of a city with numerous high-rise buildings, intersections, and roads, with a clear sky above.",
+      "uncertainties": [
+        "The exact location of the city is not identifiable.",
+        "The visibility of the text on the buildings is unclear."
       ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles and greenery on either side.",
-      "uncertainties": [],
-      "item_key": "frame:0001:3c419708",
+      "item_key": "frame:0001:25505d7d",
       "frame_ids": [
         "0001"
       ],
@@ -1911,20 +2557,23 @@
         0.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 72.2,
-      "created_at": "2026-12-22T03:41:16.404677+00:00"
+      "elapsed_sec": 57.28,
+      "created_at": "2026-12-22T04:32:26.821976+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "cityscape",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "WATCH THIS ROAD FROM ABOVE 👀"
+      "objects": [
+        "high-rise buildings",
+        "intersections",
+        "roads",
+        "sky"
       ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles moving in both directions.",
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "The image shows a cityscape with tall buildings and multiple road intersections.",
       "uncertainties": [],
-      "item_key": "frame:0002:470f4ea5",
+      "item_key": "frame:0002:01dd03e8",
       "frame_ids": [
         "0002"
       ],
@@ -1935,24 +2584,24 @@
         1.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 49.52,
-      "created_at": "2026-12-22T03:42:05.927356+00:00"
+      "elapsed_sec": 53.82,
+      "created_at": "2026-12-22T04:33:20.649359+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "cityscape",
       "subjects": [],
       "objects": [
-        "cars",
-        "trees",
-        "buildings"
+        "tall building",
+        "highway",
+        "park",
+        "skyscraper",
+        "road"
       ],
       "actions": [],
-      "visible_text": [
-        "LOOK AT THE TRAFFIC FLOW 🚗"
-      ],
-      "factual_summary": "An aerial view of a busy highway with multiple lanes, cars, trees, and buildings visible.",
+      "visible_text": [],
+      "factual_summary": "The image shows a cityscape with a tall building, a park, and a highway.",
       "uncertainties": [],
-      "item_key": "frame:0003:b249f614",
+      "item_key": "frame:0003:e37ade88",
       "frame_ids": [
         "0003"
       ],
@@ -1963,25 +2612,24 @@
         2.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 50.9,
-      "created_at": "2026-12-22T03:42:56.836540+00:00"
+      "elapsed_sec": 54.97,
+      "created_at": "2026-12-22T04:34:15.620552+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "cityscape with modern buildings and infrastructure",
       "subjects": [],
       "objects": [
-        "yellow dashed lines",
-        "green trees",
-        "blue sky",
-        "yellow dashed lines"
+        "tall skyscraper",
+        "wide roads",
+        "green spaces",
+        "distant buildings",
+        "overhead view"
       ],
       "actions": [],
-      "visible_text": [
-        "LOOK AT THE TRAFFIC FLOW"
-      ],
-      "factual_summary": "An aerial view of a highway with multiple lanes, yellow dashed lines, green trees, and a blue sky.",
+      "visible_text": [],
+      "factual_summary": "The image shows a modern cityscape with a prominent skyscraper and extensive road infrastructure.",
       "uncertainties": [],
-      "item_key": "frame:0004:2fbf7519",
+      "item_key": "frame:0004:83da3e12",
       "frame_ids": [
         "0004"
       ],
@@ -1992,20 +2640,32 @@
         3.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 51.5,
-      "created_at": "2026-12-22T03:43:48.338157+00:00"
+      "elapsed_sec": 54.81,
+      "created_at": "2026-12-22T04:35:10.439495+00:00"
     },
     {
-      "setting": "highway",
+      "setting": "cityscape",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "LOOK AT THE TRAFFIC FLOW"
+      "objects": [
+        "tall buildings",
+        "skyscrapers",
+        "roadways",
+        "green spaces",
+        "distant structures"
       ],
-      "factual_summary": "An aerial view of a highway with multiple lanes of traffic, including cars and motorcycles, moving in both directions. The road is bordered by greenery and there are some construction or maintenance activities visible on the right side.",
-      "uncertainties": [],
-      "item_key": "frame:0005:081f0764",
+      "actions": [
+        "visibility",
+        "movement",
+        "construction"
+      ],
+      "visible_text": [
+        "visible_text is not present in the image"
+      ],
+      "factual_summary": "The image shows a panoramic view of a city with tall buildings, roads, and distant structures.",
+      "uncertainties": [
+        "uncertainty is not present in the image"
+      ],
+      "item_key": "frame:0005:6b1882b9",
       "frame_ids": [
         "0005"
       ],
@@ -2016,30 +2676,27 @@
         4.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 51.59,
-      "created_at": "2026-12-22T03:44:39.934598+00:00"
+      "elapsed_sec": 58.36,
+      "created_at": "2026-12-22T04:36:08.803274+00:00"
     },
     {
-      "setting": "urban road with multiple lanes, greenery, and buildings",
-      "subjects": [
-        "cars",
-        "motorcycle"
-      ],
+      "setting": "cityscape view from a high-rise building",
+      "subjects": [],
       "objects": [
-        "road markings",
-        "trees",
-        "buildings"
+        "high-rise buildings",
+        "road",
+        "stadium",
+        "skyscrapers",
+        "city skyline"
       ],
-      "actions": [
-        "moving",
-        "driving"
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "The image shows a panoramic view of a city with modern skyscrapers and a large stadium in the center.",
+      "uncertainties": [
+        "fog or haze in the distance",
+        "possible reflections or distortions in the window"
       ],
-      "visible_text": [
-        "LOOK AT THE TRAFFIC FLOW"
-      ],
-      "factual_summary": "An aerial view of a busy urban road with various vehicles moving in both directions, surrounded by greenery and buildings.",
-      "uncertainties": [],
-      "item_key": "frame:0006:eaf1b9ec",
+      "item_key": "frame:0006:93c06d52",
       "frame_ids": [
         "0006"
       ],
@@ -2050,20 +2707,27 @@
         5.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 52.71,
-      "created_at": "2026-12-22T03:45:32.647042+00:00"
+      "elapsed_sec": 57.25,
+      "created_at": "2026-12-22T04:37:06.053995+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "cityscape with a tall building",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT FROM HERE"
+      "objects": [
+        "tall building",
+        "road",
+        "bridge",
+        "building",
+        "sky"
       ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles moving in both directions.",
-      "uncertainties": [],
-      "item_key": "frame:0007:221af639",
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "A tall building stands prominently in the cityscape, with a bridge and road visible in the foreground.",
+      "uncertainties": [
+        "no specific text visible",
+        "no people or animals visible"
+      ],
+      "item_key": "frame:0007:f4d6c6e4",
       "frame_ids": [
         "0007"
       ],
@@ -2074,21 +2738,25 @@
         6.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 49.56,
-      "created_at": "2026-12-22T03:46:22.215484+00:00"
+      "elapsed_sec": 55.75,
+      "created_at": "2026-12-22T04:38:01.808376+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "cityscape",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT",
-        "FROM HERE"
+      "objects": [
+        "high-rise building",
+        "interchange",
+        "road",
+        "green space",
+        "skyscrapers",
+        "city skyline"
       ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles moving in both directions, bordered by greenery and a median strip.",
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "The image shows a modern cityscape with a prominent high-rise building and an intricate interchange with multiple roads and green spaces.",
       "uncertainties": [],
-      "item_key": "frame:0008:2414b273",
+      "item_key": "frame:0008:f8008879",
       "frame_ids": [
         "0008"
       ],
@@ -2099,21 +2767,25 @@
         7.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 50.62,
-      "created_at": "2026-12-22T03:47:12.843819+00:00"
+      "elapsed_sec": 55.37,
+      "created_at": "2026-12-22T04:38:57.182827+00:00"
     },
     {
-      "setting": "highway",
+      "setting": "urban cityscape",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT",
-        "FROM HERE"
+      "objects": [
+        "high-rise buildings",
+        "interchange",
+        "road",
+        "sky"
       ],
-      "factual_summary": "An aerial view of a highway with multiple lanes and vehicles, with a caption indicating a different perspective.",
+      "actions": [
+        "no visible actions"
+      ],
+      "visible_text": [],
+      "factual_summary": "The image shows a cityscape with numerous high-rise buildings and a complex interchange of roads.",
       "uncertainties": [],
-      "item_key": "frame:0009:07f844be",
+      "item_key": "frame:0009:00a6e664",
       "frame_ids": [
         "0009"
       ],
@@ -2124,25 +2796,22 @@
         8.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 50.05,
-      "created_at": "2026-12-22T03:48:02.900374+00:00"
+      "elapsed_sec": 55.86,
+      "created_at": "2026-12-22T04:39:53.045510+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "urban cityscape",
       "subjects": [],
       "objects": [
-        "yellow dashed lines",
-        "green trees",
-        "road markings",
-        "vehicles"
+        "highway",
+        "building",
+        "sky"
       ],
       "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT FROM HERE"
-      ],
-      "factual_summary": "The image shows a highway with multiple lanes, green trees, and yellow dashed lines. The text suggests a perspective change.",
+      "visible_text": [],
+      "factual_summary": "The image shows a modern city with a complex network of highways and tall buildings.",
       "uncertainties": [],
-      "item_key": "frame:0010:7added60",
+      "item_key": "frame:0010:a020b078",
       "frame_ids": [
         "0010"
       ],
@@ -2153,20 +2822,34 @@
         9.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 51.39,
-      "created_at": "2026-12-22T03:48:54.298227+00:00"
+      "elapsed_sec": 53.15,
+      "created_at": "2026-12-22T04:40:46.198315+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "urban cityscape with modern buildings and complex road infrastructure",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT FROM HERE"
+      "objects": [
+        "high-rise buildings",
+        "interchange",
+        "roadways",
+        "green spaces",
+        "skyscrapers",
+        "overhead cables",
+        "cloudy sky"
       ],
-      "factual_summary": "The image shows an aerial view of a multi-lane highway with vehicles moving in both directions. The text overlay suggests a comparison or perspective change.",
-      "uncertainties": [],
-      "item_key": "frame:0011:bb18f12b",
+      "actions": [
+        "traffic moving",
+        "construction or maintenance work",
+        "weather conditions"
+      ],
+      "visible_text": [],
+      "factual_summary": "The image shows a modern city with a complex road interchange and surrounding high-rise buildings under a cloudy sky.",
+      "uncertainties": [
+        "exact location",
+        "time of day",
+        "weather conditions"
+      ],
+      "item_key": "frame:0011:91473d02",
       "frame_ids": [
         "0011"
       ],
@@ -2177,32 +2860,30 @@
         10.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 50.69,
-      "created_at": "2026-12-22T03:49:44.995060+00:00"
+      "elapsed_sec": 59.66,
+      "created_at": "2026-12-22T04:41:45.866209+00:00"
     },
     {
-      "setting": "highway with multiple lanes, greenery, and vehicles",
-      "subjects": [
-        "people walking"
-      ],
+      "setting": "cityscape with modern buildings and a complex road intersection",
+      "subjects": [],
       "objects": [
-        "yellow and black striped median",
-        "trees",
-        "road signs",
-        "vehicles"
+        "high-rise buildings",
+        "interchange",
+        "road",
+        "green space",
+        "sky"
       ],
       "actions": [
-        "walking",
-        "driving"
+        "traffic",
+        "construction"
       ],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT FROM HERE"
-      ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles and people walking along the side.",
+      "visible_text": [],
+      "factual_summary": "The image shows a modern cityscape with a complex road intersection and high-rise buildings, suggesting a bustling urban environment.",
       "uncertainties": [
-        "unclear if the text is part of the image or added post"
+        "weather conditions",
+        "specific landmarks"
       ],
-      "item_key": "frame:0012:8c6971b6",
+      "item_key": "frame:0012:acd9cf17",
       "frame_ids": [
         "0012"
       ],
@@ -2213,25 +2894,24 @@
         11.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 53.59,
-      "created_at": "2026-12-22T03:50:38.588311+00:00"
+      "elapsed_sec": 57.57,
+      "created_at": "2026-12-22T04:42:43.444089+00:00"
     },
     {
-      "setting": "urban road with multiple lanes, greenery, and vehicles.",
+      "setting": "urban landscape with modern buildings and a complex road intersection",
       "subjects": [],
       "objects": [
+        "high-rise buildings",
+        "interchange",
         "road",
-        "trees",
-        "vehicles",
-        "yellow and black striped barriers"
+        "sky",
+        "clouds"
       ],
       "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT FROM HERE"
-      ],
-      "factual_summary": "An aerial view of a multi-lane road with vehicles and greenery, with a caption indicating a different perspective.",
+      "visible_text": [],
+      "factual_summary": "The image shows a modern cityscape with a complex road intersection and high-rise buildings.",
       "uncertainties": [],
-      "item_key": "frame:0013:42852887",
+      "item_key": "frame:0013:fbc858e5",
       "frame_ids": [
         "0013"
       ],
@@ -2242,20 +2922,25 @@
         12.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 52.03,
-      "created_at": "2026-12-22T03:51:30.619921+00:00"
+      "elapsed_sec": 55.07,
+      "created_at": "2026-12-22T04:43:38.515338+00:00"
     },
     {
-      "setting": "highway with multiple lanes",
+      "setting": "urban landscape",
       "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "IT LOOKS COMPLETELY DIFFERENT FROM HERE"
+      "objects": [
+        "high-rise buildings",
+        "interchange",
+        "roadways",
+        "green spaces",
+        "skyscrapers",
+        "cloudy sky"
       ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles and greenery on either side.",
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "The image shows a panoramic view of a city with tall buildings, a roundabout, and a cloudy sky.",
       "uncertainties": [],
-      "item_key": "frame:0014:ab589fa9",
+      "item_key": "frame:0014:1f5bb62e",
       "frame_ids": [
         "0014"
       ],
@@ -2266,30 +2951,23 @@
         13.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 49.77,
-      "created_at": "2026-12-22T03:52:20.390664+00:00"
+      "elapsed_sec": 56.38,
+      "created_at": "2026-12-22T04:44:34.902044+00:00"
     },
     {
-      "setting": "urban road with multiple lanes, greenery, and vehicles.",
+      "setting": "cityscape with a tall building and a stadium",
       "subjects": [],
       "objects": [
-        "road",
-        "vehicles",
-        "trees",
-        "sidewalks",
-        "buildings"
+        "tall building",
+        "stadium",
+        "highway",
+        "road"
       ],
-      "actions": [
-        "moving",
-        "stationary"
-      ],
-      "visible_text": [
-        "WOULD YOU WANT THIS",
-        "VIEW ?"
-      ],
-      "factual_summary": "An aerial view of a multi-lane road with vehicles and greenery on either side, with a question asking if the viewer would want this view.",
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "The image shows a cityscape with a prominent tall building and a stadium in the background, with a highway and roads in the foreground.",
       "uncertainties": [],
-      "item_key": "frame:0015:76661520",
+      "item_key": "frame:0015:226ebc40",
       "frame_ids": [
         "0015"
       ],
@@ -2300,32 +2978,24 @@
         14.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 53.44,
-      "created_at": "2026-12-22T03:53:13.837845+00:00"
+      "elapsed_sec": 55.99,
+      "created_at": "2026-12-22T04:45:30.895095+00:00"
     },
     {
-      "setting": "urban road with multiple lanes, greenery, and vehicles.",
-      "subjects": [
-        "people walking on the sidewalk",
-        "cars driving on the road"
-      ],
+      "setting": "cityscape",
+      "subjects": [],
       "objects": [
-        "yellow and black striped median",
-        "trees lining the road",
-        "buildings in the background"
+        "tall buildings",
+        "highway",
+        "stadium",
+        "skyscrapers",
+        "cloudy sky"
       ],
-      "actions": [
-        "walking",
-        "driving"
-      ],
-      "visible_text": [
-        "WOULD YOU WANT THIS VIEW?"
-      ],
-      "factual_summary": "An aerial view of a busy urban road with vehicles and pedestrians, featuring a yellow and black striped median and greenery.",
-      "uncertainties": [
-        "unclear if the text is part of the image or added digitally"
-      ],
-      "item_key": "frame:0016:75a50e2e",
+      "actions": [],
+      "visible_text": [],
+      "factual_summary": "The image shows a panoramic view of a city with tall buildings, a stadium, and a highway, all under a cloudy sky.",
+      "uncertainties": [],
+      "item_key": "frame:0016:34816197",
       "frame_ids": [
         "0016"
       ],
@@ -2336,45 +3006,20 @@
         15.0
       ],
       "model": "qwen2.5vl:3b",
-      "elapsed_sec": 55.4,
-      "created_at": "2026-12-22T03:54:09.243551+00:00"
-    },
-    {
-      "setting": "highway with multiple lanes",
-      "subjects": [],
-      "objects": [],
-      "actions": [],
-      "visible_text": [
-        "WOULD YOU WANT THIS",
-        "VIEW?"
-      ],
-      "factual_summary": "An aerial view of a multi-lane highway with vehicles and greenery on either side.",
-      "uncertainties": [],
-      "item_key": "frame:0017:99505fb3",
-      "frame_ids": [
-        "0017"
-      ],
-      "files": [
-        "0017.jpg"
-      ],
-      "timestamps_sec": [
-        16.0
-      ],
-      "model": "qwen2.5vl:3b",
-      "elapsed_sec": 49.77,
-      "created_at": "2026-12-22T03:54:59.020161+00:00"
+      "elapsed_sec": 55.75,
+      "created_at": "2026-12-22T04:46:26.653915+00:00"
     }
   ],
   "functional_observations": [],
   "outputs": [
     {
-      "name": "road_aerial_story",
-      "json_file": "road_aerial_story.json",
-      "md_file": "road_aerial_story.md",
+      "name": "dubai_road_story",
+      "json_file": "dubai_road_story.json",
+      "md_file": "dubai_road_story.md",
       "analysis_type": "story",
       "mode": "story",
       "title": "Visual Sequence Summary",
-      "created_at": "2026-12-22T04:27:27.099444+00:00"
+      "created_at": "2026-12-22T04:47:36.316682+00:00"
     }
   ],
   "job": {
