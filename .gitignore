@@ -1,0 +1,24 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Privacy & local runtime artifacts (never upload local videos, frames, or observations)
+input/videos/*
+!input/videos/.gitkeep
+input/images/*
+!input/images/.gitkeep
+work/frames/*
+!work/frames/.gitkeep
+work/*.json
+work/*.jsonl
+output/*
+!output/.gitkeep
+config.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

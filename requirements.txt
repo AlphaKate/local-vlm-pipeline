@@ -1,0 +1,4 @@
+pillow>=10.0.0
+pydantic>=2.7.0
+yt-dlp>=2025.1.1
+pytest>=8.0.0
