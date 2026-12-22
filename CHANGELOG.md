@@ -3,6 +3,13 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.8.0] - 2026-12-22
+### Added
+- 100% local & offline Computer Vision detection + multi-object tracking module (`src/cv_tracker.py` & `pipeline.py track`) powered by **YOLO11-OBB (DOTAv1 aerial model) + ByteTrack** on CPU-only PyTorch (~2.5s–8s per video, zero cloud/telemetry).
+- Deterministic geometric maneuver classifier (`turning_right`, `turning_left`, `straight`, `stopped`) computed from real cross-frame ByteTrack trajectories.
+- Generated real pixel-accurate bounding boxes, persistent `TRK-N` IDs, and trajectory trails across the multi-video database (e.g., 30 persistent tracks & 4 right turns on `UvQiPkycrBs`; 11 persistent tracks on `Mp6klx9oeZs`).
+- Updated `ARCHITECTURE.md` with the Hybrid Local CV + Local VLM architecture and added unit tests for geometric maneuver classification.
+
 ## [v1.7.0] - 2026-12-22
 ### Changed
 - Fixed mobile horizontal overflow caused by wide filmstrip and URL elements inside CSS Grid (`min-width: 0; max-width: 100vw; overflow-x: hidden`).

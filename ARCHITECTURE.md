@@ -1,8 +1,8 @@
 # Local VLM Pipeline — Software Architecture
 
-> **Version:** `v1.6.0`  
-> **Runtime:** Python 3.12 · Local Ollama (`127.0.0.1:11434`) · FFmpeg · Google Material Design 3 Web App  
-> **Primary Goal:** 100% local, offline-capable visual analysis of images and 1fps video sequences for grounded English storytelling, functional visual analytics (e.g., urban traffic monitoring & cross-frame vehicle tracking), and interactive mobile/desktop viewing.
+> **Version:** `v1.8.0`  
+> **Runtime:** Python 3.12 · Local Ollama (`127.0.0.1:11434`) · Local YOLO11-OBB + ByteTrack (CPU PyTorch) · FFmpeg · Google Material Design 3 Web App  
+> **Primary Goal:** 100% local, offline-capable hybrid visual intelligence combining **YOLO11-OBB + ByteTrack** (real-time aerial/street vehicle detection & persistent tracking) with **Local VLM (`qwen2.5vl:3b`)** (grounded English storytelling, OCR, and high-level scene understanding).
 
 ---
 
@@ -96,7 +96,8 @@ flowchart TB
 | `src/prepare_frames.py` | Stage 1 (Prepare) | Natural image sorting, EXIF orientation, Pillow downscaling, FFmpeg fixed-interval (1fps) or scene-threshold extraction + SHA-256 hashing | Video / image folder → `frames/*.jpg` + `frames_manifest.json` |
 | `src/map_stage.py` | Stage 2 (Story Map) | Frame-by-frame (or 2–4 frame window) factual visual extraction with crash-safe resume & zero duplicates | `frames_manifest.json` → `observations.jsonl` |
 | `src/reduce_stage.py` | Stage 3–4 (Story Reduce) | Compacts observations (1 line/frame), groups into concise English scenes (`story`, `script`, `event_log`), marks explicit speculations | `observations.jsonl` → `*.json` + `*.md` |
-| `src/functional_stage.py` | Stage 2–4 (Functional) | Domain presets (`urban_traffic`, `custom_functional`), vehicle/pedestrian counting, violation flagging, `bbox_1000`, stateful cross-frame target tracking (`TRK-N`), deterministic KPI aggregation | `frames_manifest.json` → `functional_observations.jsonl` → report `.json`/`.md` |
+| `src/functional_stage.py` | Stage 2–4 (VLM Functional) | VLM-driven custom prompts & violation analysis, cross-frame reconciliation, deterministic KPI aggregation | `frames_manifest.json` → `functional_observations.jsonl` → report `.json`/`.md` |
+| `src/cv_tracker.py` | Stage 2–4 (Local CV Tracking) | 100% offline **YOLO11-OBB (DOTAv1 aerial) + ByteTrack** on CPU PyTorch; smooth ~6fps video tracking mapped to 1fps manifest frames + deterministic geometric maneuver classification (`turning_right`/`turning_left`/`straight`/`stopped`) | Local `.mp4` + `models/yolo11n-obb.pt` → `functional_observations.jsonl` + `cv_tracking_report.json` |
 | `gui_server.py` | Local Web Server | Stdlib `ThreadingHTTPServer`, background job manager (`PipelineJobManager`), multi-run file serving, optional `--pin` cookie lock | HTTP requests → JSON API & `web/*` |
 | `web/index.html`, `styles.css`, `app.js` | Frontend (Material 3) | Responsive Google Material Design 3 SPA, desktop tabs + iPhone bottom navigation, HTML5 Canvas bounding boxes & trajectories, touch pointer target pinning, dual live/static data loading | `/api/state` or `./data/state.json` → interactive UI |
 | `src/export_pages.py` | Static Publisher | Exports all preserved runs in `work/runs/*` into self-contained `docs/` with relative paths and `window.STATIC_SNAPSHOT = true` | `work/runs/*` + `web/*` → `docs/` |

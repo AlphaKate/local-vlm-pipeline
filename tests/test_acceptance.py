@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 
 from config import APP_VERSION, DEFAULT_INTERVAL_SEC, VERSION_PATH, find_ffmpeg
 from gui_server import create_server
+from src.cv_tracker import classify_maneuver
 from src.export_pages import export_static_pages
 from src.functional_stage import (
     load_functional_observations,
@@ -546,3 +547,14 @@ def test_export_static_pages_snapshot(tmp_path: Path) -> None:
     assert state["static_snapshot"] is True
     assert state["version"] == APP_VERSION
     assert len(state["functional_observations"]) == 1
+
+
+def test_cv_tracker_geometric_maneuver_classification() -> None:
+    # Driving UP (decreasing Y) then turning RIGHT (increasing X) -> clockwise right turn
+    assert classify_maneuver([(500, 700), (500, 600), (500, 500), (600, 500), (700, 500)]) == "turning_right"
+    # Driving UP then turning LEFT (decreasing X) -> counter-clockwise left turn
+    assert classify_maneuver([(500, 700), (500, 600), (500, 500), (400, 500), (300, 500)]) == "turning_left"
+    # Driving straight DOWN
+    assert classify_maneuver([(300, 200), (300, 300), (300, 400), (300, 500)]) == "straight"
+    # Barely moving -> stopped
+    assert classify_maneuver([(400, 400), (403, 402), (404, 403)]) == "stopped"

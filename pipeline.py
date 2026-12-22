@@ -27,6 +27,7 @@ from config import (
     load_runtime_config,
 )
 from gui_server import serve_gui
+from src.cv_tracker import run_cv_tracking_stage
 from src.export_pages import export_static_pages
 from src.functional_stage import (
     FUNCTIONAL_PRESETS,
@@ -69,6 +70,22 @@ def _cmd_gui(args: argparse.Namespace) -> int:
 
 def _cmd_export_pages(args: argparse.Namespace) -> int:
     export_static_pages(max_frames=args.max_frames)
+    return 0
+
+
+def _cmd_track(args: argparse.Namespace) -> int:
+    ensure_directories()
+    run_cv_tracking_stage(
+        frames_dir=WORK_FRAMES_DIR,
+        manifest_path=FRAMES_MANIFEST_PATH,
+        observations_path=FUNCTIONAL_OBSERVATIONS_PATH,
+        output_dir=OUTPUT_DIR,
+        output_name=args.out_name,
+        video_path=Path(args.video) if args.video else None,
+        track_criteria=args.track_criteria,
+        imgsz=args.imgsz,
+        conf=args.conf,
+    )
     return 0
 
 
@@ -294,6 +311,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp = sub.add_parser("export-pages", help="Export static Material 3 Results Viewer to docs/ for GitHub Pages.")
     p_exp.add_argument("--max-frames", type=int, default=None, help="Optional max number of frames to include in docs/frames/")
     p_exp.set_defaults(func=_cmd_export_pages)
+
+    # track (local offline YOLO11 + ByteTrack)
+    p_trk = sub.add_parser("track", help="Run fast 100% local YOLO11 + ByteTrack vehicle/pedestrian detection & tracking.")
+    p_trk.add_argument("--video", default=None, help="Optional source video for smooth high-fps ByteTrack continuity")
+    p_trk.add_argument("--track-criteria", default=cfg.get("track_criteria", "vehicle turning right"))
+    p_trk.add_argument("--out-name", default="cv_tracking_report")
+    p_trk.add_argument("--imgsz", type=int, default=960)
+    p_trk.add_argument("--conf", type=float, default=0.16)
+    p_trk.set_defaults(func=_cmd_track)
 
     # fetch-youtube
     p_yt = sub.add_parser("fetch-youtube", help="Download a public YouTube video/clip locally to input/videos/.")

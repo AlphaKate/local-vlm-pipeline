@@ -198,6 +198,14 @@ def export_static_pages(
 
     # Also support single-run workspace export (or backward-compatible top-level mirror)
     if runs_exported:
+        # Place videos with active object tracking first so Tracking Studio opens with rich live overlays
+        runs_exported.sort(
+            key=lambda r: (
+                sum(len(o.get("tracked_targets", [])) for o in r.get("functional_observations", [])),
+                len((r.get("manifest") or {}).get("frames", [])),
+            ),
+            reverse=True,
+        )
         primary = runs_exported[0]
         # Mirror primary run at top-level frames/ and data/outputs/ for backward compatibility
         p_frames_dir = out_runs_dir / primary["run_id"] / "frames"

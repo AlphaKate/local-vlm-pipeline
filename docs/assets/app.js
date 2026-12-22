@@ -380,26 +380,30 @@ function drawOverlay() {
     ctx.strokeRect(rx, ry, rw, rh);
 
     if (label) {
-      ctx.font = "600 12px 'Google Sans', Roboto, sans-serif";
-      const tw = ctx.measureText(label).width + 10;
-      const ly = Math.max(0, ry - 20);
+      const fontSize = canvas.width < 460 ? 10 : 11;
+      ctx.font = `600 ${fontSize}px 'Google Sans', Roboto, sans-serif`;
+      const tw = ctx.measureText(label).width + 8;
+      const th = fontSize + 6;
+      const ly = Math.max(0, ry - th);
+      const lx = Math.max(0, Math.min(canvas.width - tw, rx));
       ctx.fillStyle = color;
-      ctx.fillRect(rx, ly, tw, 19);
+      ctx.fillRect(lx, ly, tw, th);
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(label, rx + 5, ly + 13);
+      ctx.fillText(label, lx + 4, ly + fontSize + 1);
     }
     ctx.restore();
   }
 
   if (fObs) {
-    // 1. Detected Objects
+    // 1. Detected Objects (blue for vehicles, green for pedestrians, compact ID labels)
     (fObs.detected_objects || []).forEach((obj) => {
       if (obj.is_target) return; // drawn prominently in tracks layer
       if (obj.category === "vehicle" && !showVeh) return;
       if (obj.category === "pedestrian" && !showPed) return;
       const color = obj.category === "pedestrian" ? "#188038" : "#1a73e8";
-      const m = obj.maneuver && obj.maneuver !== "unknown" ? ` (${obj.maneuver})` : "";
-      drawBox(obj.bbox_1000, color, `${obj.color ? obj.color + " " : ""}${obj.label}${m}`, false, 2);
+      const idTag = obj.track_id ? `${obj.track_id} ` : "";
+      const m = obj.maneuver && obj.maneuver !== "unknown" && obj.maneuver !== "straight" ? ` (${obj.maneuver})` : "";
+      drawBox(obj.bbox_1000, color, `${idTag}${obj.label}${m}`, false, 2);
     });
 
     // 2. Traffic Violations
@@ -447,7 +451,8 @@ function drawOverlay() {
 
       (fObs.tracked_targets || []).forEach((t) => {
         if (state.selectedTrackId && state.selectedTrackId !== t.track_id) return;
-        drawBox(t.bbox_1000, "#e37400", `★ ${t.track_id}: ${t.description}`, false, 3);
+        const mTag = t.maneuver && t.maneuver !== "unknown" ? ` · ${t.maneuver}` : "";
+        drawBox(t.bbox_1000, "#e37400", `★ ${t.track_id}${mTag}`, false, 3);
       });
     }
   }

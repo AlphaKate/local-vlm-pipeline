@@ -19,6 +19,10 @@ output/*
 !output/.gitkeep
 config.json
 
+# Local model weights (downloaded once, kept strictly local)
+models/*.pt
+*.pt
+
 # OS / Editor
 .DS_Store
 Thumbs.db

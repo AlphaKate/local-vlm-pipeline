@@ -1,0 +1,149 @@
+{
+  "title": "Local YOLO11 + ByteTrack Traffic & Tracking Report",
+  "executive_summary": "Local offline YOLO11 + ByteTrack processed 5 1fps frames in 2.5s. Detected an average of 10.8 vehicles/frame (peak 12) and 0.0 pedestrians/frame (peak 0), tracking 11 persistent multi-frame objects (turning_right=0, turning_left=0, straight=1, stopped=10). No vehicle strictly matched 'vehicle turning right' in this clip; displaying top 1 longest-tracked active vehicles instead.",
+  "key_findings": [
+    "Total persistent multi-frame tracks: 11 (highlighted targets: 1)",
+    "Vehicle maneuvers: 0 turning right, 0 turning left, 1 straight, 10 stopped",
+    "Peak vehicles observed simultaneously: 12 (avg 10.8/frame)",
+    "Peak pedestrians observed simultaneously: 0 (avg 0.0/frame)",
+    "Total CPU processing time: 2.5s (100% local & offline)"
+  ],
+  "recommendations": [
+    "Click any TRK-N badge below or in the Frame Studio to highlight its exact moving trajectory across frames.",
+    "Combine with Story Reduce (qwen2.5vl:3b) for high-level scene narration and OCR captions."
+  ],
+  "speculations_and_limits": [
+    "Top-down aerial angles with very small distant cars may miss tiny vehicles below ~12px.",
+    "Traffic violations require lane/signal geometry calibration and are therefore left empty unless visually confirmed."
+  ],
+  "app_version": "1.7.0",
+  "analysis_type": "functional",
+  "preset": "urban_traffic",
+  "custom_prompt": "Local offline YOLO11 + ByteTrack vehicle/pedestrian detection & tracking",
+  "track_criteria": "vehicle turning right",
+  "language": "en",
+  "model": "yolo11n-obb+bytetrack (local)",
+  "frame_count": 5,
+  "avg_vehicle_count": 10.8,
+  "peak_vehicle_count": 12,
+  "avg_pedestrian_count": 0.0,
+  "peak_pedestrian_count": 0,
+  "total_violation_events": 0,
+  "violations": [],
+  "tracks": [
+    {
+      "track_id": "TRK-11",
+      "description": "gray car",
+      "matched_criteria": "active tracked car (straight)",
+      "first_frame_id": "0003",
+      "last_frame_id": "0005",
+      "frame_count": 3,
+      "trajectory": [
+        {
+          "frame_id": "0003",
+          "timestamp_sec": 2.0,
+          "status": "newly_matched",
+          "maneuver": "straight",
+          "bbox_1000": [
+            542,
+            763,
+            569,
+            827
+          ]
+        },
+        {
+          "frame_id": "0004",
+          "timestamp_sec": 3.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            494,
+            570,
+            578
+          ]
+        },
+        {
+          "frame_id": "0005",
+          "timestamp_sec": 4.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            232,
+            568,
+            324
+          ]
+        }
+      ]
+    }
+  ],
+  "per_frame_metrics": [
+    {
+      "frame_id": "0001",
+      "file": "0001.jpg",
+      "timestamp_sec": 0.0,
+      "vehicle_count": 9,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 9 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=9).",
+      "custom_findings": [
+        "Persistent tracks in frame: 9"
+      ]
+    },
+    {
+      "frame_id": "0002",
+      "file": "0002.jpg",
+      "timestamp_sec": 1.0,
+      "vehicle_count": 10,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 10 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=10).",
+      "custom_findings": [
+        "Persistent tracks in frame: 10"
+      ]
+    },
+    {
+      "frame_id": "0003",
+      "file": "0003.jpg",
+      "timestamp_sec": 2.0,
+      "vehicle_count": 11,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 11 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=10, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 11"
+      ]
+    },
+    {
+      "frame_id": "0004",
+      "file": "0004.jpg",
+      "timestamp_sec": 3.0,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 11"
+      ]
+    },
+    {
+      "frame_id": "0005",
+      "file": "0005.jpg",
+      "timestamp_sec": 4.0,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=10, straight=2).",
+      "custom_findings": [
+        "Persistent tracks in frame: 11"
+      ]
+    }
+  ],
+  "created_at": "2026-12-22T06:57:54.260412+00:00"
+}
