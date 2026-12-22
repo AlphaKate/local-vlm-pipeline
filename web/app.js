@@ -78,6 +78,29 @@ function outputFileUrl(jsonFile) {
   return state.staticMode ? `./data/outputs/${jsonFile}` : `/api/output/${jsonFile}`;
 }
 
+function getActiveRunFps() {
+  const run = getActiveRun();
+  if (run) {
+    if (run.fps) return Number(run.fps);
+    if (run.manifest && run.manifest.fps) return Number(run.manifest.fps);
+    if (run.interval_sec) return Math.round((1 / Number(run.interval_sec)) * 10) / 10;
+  }
+  const m = state.data && state.data.manifest;
+  if (m && m.fps) return Number(m.fps);
+  if (m && m.interval_sec) return Math.round((1 / Number(m.interval_sec)) * 10) / 10;
+  return 4;
+}
+
+function updatePlayButtonLabel() {
+  const btn = $("btnPlayPause");
+  if (!btn) return;
+  if (state.playTimer) {
+    btn.textContent = "Pause";
+  } else {
+    btn.textContent = `Play ${getActiveRunFps()}fps`;
+  }
+}
+
 function renderRunSelector() {
   const runs = (state.data && state.data.runs) || [];
   const bar = $("runBar");
@@ -97,13 +120,15 @@ function renderRunSelector() {
     const opt = document.createElement("option");
     opt.value = r.run_id;
     const fc = (r.manifest && r.manifest.frame_count) || 0;
-    opt.textContent = `${r.title} (${fc} frames @ ${r.interval_sec || 1}s)`;
+    const rFps = r.fps || (r.manifest && r.manifest.fps) || (r.interval_sec ? Math.round((1 / r.interval_sec) * 10) / 10 : 1);
+    opt.textContent = `${r.title} (${fc}f @ ${rFps}fps)`;
     sel.appendChild(opt);
   });
 
   const active = getActiveRun();
   state.activeRunId = active.run_id;
   sel.value = active.run_id;
+  updatePlayButtonLabel();
 
   if (active.source_url) {
     linkWrap.classList.remove("hidden");
@@ -183,15 +208,16 @@ function renderHealth(health) {
 function populateControls(data) {
   const cfg = data.config || {};
   if (!populateControls._initialized) {
-    $("intervalSec").value = cfg.interval_sec ?? 1.0;
-    $("maxFrames").value = cfg.max_frames ?? 10;
+    const fpsVal = cfg.fps ?? (cfg.interval_sec ? Math.round((1 / cfg.interval_sec) * 10) / 10 : 4);
+    $("fpsInput").value = fpsVal;
+    $("maxFrames").value = cfg.max_frames ?? 60;
     $("maxSide").value = cfg.max_side ?? 640;
     $("trackCriteria").value = cfg.track_criteria || "vehicle turning right";
     $("customPrompt").value = cfg.custom_prompt || "";
     setAnalysisType(cfg.analysis_type || "story");
     setStoryMode(cfg.story_mode || "story");
     setFunctionalPreset(cfg.functional_preset || "urban_traffic");
-    syncIntervalChips(cfg.interval_sec ?? 1.0);
+    syncFpsChips(fpsVal);
     populateControls._initialized = true;
   }
 
@@ -263,9 +289,9 @@ function setFunctionalPreset(preset) {
   });
 }
 
-function syncIntervalChips(val) {
-  document.querySelectorAll("#intervalChips .m3-chip").forEach((c) => {
-    c.classList.toggle("active", Number(c.dataset.interval) === Number(val));
+function syncFpsChips(val) {
+  document.querySelectorAll("#fpsChips .m3-chip").forEach((c) => {
+    c.classList.toggle("active", Number(c.dataset.fps) === Number(val));
   });
 }
 
@@ -283,10 +309,28 @@ function getFuncObsForFrame(frameId) {
   return list.find((r) => r.frame_id === frameId) || null;
 }
 
-function getStoryObsForFrame(frameId) {
+function getStoryObsForFrame(frame) {
   const run = getActiveRun();
   const list = (run ? run.story_observations : (state.data && state.data.story_observations)) || [];
-  return list.find((r) => (r.frame_ids || []).includes(frameId)) || null;
+  if (!list.length) return null;
+  const fid = typeof frame === "string" ? frame : frame.frame_id;
+  const ts = typeof frame === "object" && frame.timestamp_sec !== null && frame.timestamp_sec !== undefined ? Number(frame.timestamp_sec) : null;
+  if (ts !== null) {
+    let best = null;
+    let bestDelta = 1.5;
+    list.forEach((r) => {
+      const rts = (r.timestamps_sec && r.timestamps_sec[0] !== undefined && r.timestamps_sec[0] !== null) ? Number(r.timestamps_sec[0]) : null;
+      if (rts !== null) {
+        const d = Math.abs(rts - ts);
+        if (d < bestDelta) {
+          bestDelta = d;
+          best = r;
+        }
+      }
+    });
+    if (best) return best;
+  }
+  return list.find((r) => (r.frame_ids || []).includes(fid)) || null;
 }
 
 function renderFilmstrip() {
@@ -306,7 +350,8 @@ function renderFilmstrip() {
     const fObs = getFuncObsForFrame(f.frame_id);
     const thumb = document.createElement("div");
     thumb.className = "m3-thumb" + (idx === state.currentFrameIdx ? " active" : "");
-    const ts = f.timestamp_sec !== null && f.timestamp_sec !== undefined ? `${f.timestamp_sec.toFixed(1)}s` : `#${f.frame_id}`;
+    const decimals = getActiveRunFps() > 1 ? 2 : 1;
+    const ts = f.timestamp_sec !== null && f.timestamp_sec !== undefined ? `${f.timestamp_sec.toFixed(decimals)}s` : `#${f.frame_id}`;
     const badge = fObs ? `🚗${fObs.vehicle_count} 🚶${fObs.pedestrian_count}` : f.frame_id;
     thumb.innerHTML = `
       <img src="${frameImgUrl(f)}" alt="Frame ${f.frame_id}" loading="lazy" />
@@ -327,7 +372,8 @@ function renderCurrentFrame() {
   if (!frames.length) return;
 
   const frame = frames[state.currentFrameIdx];
-  const ts = frame.timestamp_sec !== null && frame.timestamp_sec !== undefined ? ` · ${frame.timestamp_sec.toFixed(1)}s` : "";
+  const decimals = getActiveRunFps() > 1 ? 2 : 1;
+  const ts = frame.timestamp_sec !== null && frame.timestamp_sec !== undefined ? ` · ${frame.timestamp_sec.toFixed(decimals)}s` : "";
   $("frameCounterLabel").textContent = `Frame ${frame.frame_id} / ${frames.length}${ts}`;
   $("inspectorFrameId").textContent = `[${frame.frame_id}]${ts}`;
 
@@ -485,7 +531,7 @@ function renderFrameInspector(frame) {
   const pills = $("inspectorKpiPills");
   const body = $("frameInspectorBody");
   const fObs = getFuncObsForFrame(frame.frame_id);
-  const sObs = getStoryObsForFrame(frame.frame_id);
+  const sObs = getStoryObsForFrame(frame);
 
   pills.innerHTML = "";
   body.innerHTML = "";
@@ -853,14 +899,16 @@ function startPollingJob() {
 }
 
 function collectRunPayload() {
+  const fpsVal = Number($("fpsInput").value) || 4.0;
   return {
     source_type: state.sourceType,
     video_file: $("videoSelect").value,
     youtube_url: $("youtubeUrl").value.trim(),
     yt_start: $("ytStart").value.trim(),
     yt_end: $("ytEnd").value.trim(),
-    interval_sec: Number($("intervalSec").value) || 1.0,
-    max_frames: Number($("maxFrames").value) || 10,
+    fps: fpsVal,
+    interval_sec: Math.round((1.0 / fpsVal) * 10000) / 10000,
+    max_frames: Number($("maxFrames").value) || 60,
     max_side: Number($("maxSide").value) || 640,
     map_model: $("modelSelect").value,
     reduce_model: $("modelSelect").value,
@@ -926,13 +974,13 @@ function bindEvents() {
   });
 
   // Chips
-  document.querySelectorAll("#intervalChips .m3-chip").forEach((c) => {
+  document.querySelectorAll("#fpsChips .m3-chip").forEach((c) => {
     c.addEventListener("click", () => {
-      $("intervalSec").value = c.dataset.interval;
-      syncIntervalChips(c.dataset.interval);
+      $("fpsInput").value = c.dataset.fps;
+      syncFpsChips(c.dataset.fps);
     });
   });
-  $("intervalSec").addEventListener("input", (e) => syncIntervalChips(e.target.value));
+  $("fpsInput").addEventListener("input", (e) => syncFpsChips(e.target.value));
 
   document.querySelectorAll("#storyModeChips .m3-chip").forEach((c) => {
     c.addEventListener("click", () => setStoryMode(c.dataset.storyMode));
@@ -981,17 +1029,18 @@ function bindEvents() {
     if (state.playTimer) {
       clearInterval(state.playTimer);
       state.playTimer = null;
-      $("btnPlayPause").textContent = "Play 1fps";
+      updatePlayButtonLabel();
       return;
     }
     const frames = getFrames();
     if (!frames.length) return;
-    $("btnPlayPause").textContent = "Pause";
+    const msPerFrame = Math.max(80, Math.round(1000 / Math.max(0.2, getActiveRunFps())));
     state.playTimer = setInterval(() => {
       state.currentFrameIdx = (state.currentFrameIdx + 1) % frames.length;
       renderFilmstrip();
       renderCurrentFrame();
-    }, 1000);
+    }, msPerFrame);
+    updatePlayButtonLabel();
   });
 
   // Config & Pipeline actions
@@ -1025,6 +1074,10 @@ function bindEvents() {
   });
 
   $("runSelect").addEventListener("change", (e) => {
+    if (state.playTimer) {
+      clearInterval(state.playTimer);
+      state.playTimer = null;
+    }
     state.activeRunId = e.target.value;
     state.currentFrameIdx = 0;
     state.selectedTrackId = null;

@@ -3,6 +3,12 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.9.0] - 2026-12-22
+### Added
+- Configurable frame sampling rate in **Frames Per Second (`fps`)** across `config.py` (`DEFAULT_FPS = 4.0`), `config.json`, `prepare_frames.py`, `pipeline.py --fps`, `cv_tracker.py`, and the Material 3 GUI (FPS quick-select chips `1/2/4/6 fps` + dynamic playback speed `Play 4fps` matching each video's configured FPS).
+- Re-extracted the entire 3-video database at **4 fps** (`0.25s` per frame) and re-ran 100% local **YOLO11-OBB + ByteTrack** for ultra-smooth multi-frame vehicle tracking trajectories.
+- Nearest-timestamp Story observation alignment in `web/app.js` so high-FPS frames seamlessly display matching Story annotations alongside real-time tracking overlays.
+
 ## [v1.8.0] - 2026-12-22
 ### Added
 - 100% local & offline Computer Vision detection + multi-object tracking module (`src/cv_tracker.py` & `pipeline.py track`) powered by **YOLO11-OBB (DOTAv1 aerial model) + ByteTrack** on CPU-only PyTorch (~2.5s–8s per video, zero cloud/telemetry).

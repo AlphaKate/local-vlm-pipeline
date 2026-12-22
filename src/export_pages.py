@@ -93,11 +93,14 @@ def _load_run_bundle(
                 }
             )
 
+    inferred_interval = (manifest or {}).get("interval_sec", 0.25)
+    inferred_fps = meta.get("fps") or (manifest or {}).get("fps") or (round(1.0 / inferred_interval, 2) if inferred_interval else 4.0)
     bundle = {
         "run_id": meta.get("run_id", run_id),
         "title": meta.get("title", run_id),
         "source_url": meta.get("source_url", ""),
-        "interval_sec": meta.get("interval_sec", (manifest or {}).get("interval_sec", 1.0)),
+        "fps": inferred_fps,
+        "interval_sec": meta.get("interval_sec", inferred_interval),
         "manifest": manifest,
         "story_observations": story_obs,
         "functional_observations": func_obs,
@@ -207,12 +210,8 @@ def export_static_pages(
             reverse=True,
         )
         primary = runs_exported[0]
-        # Mirror primary run at top-level frames/ and data/outputs/ for backward compatibility
-        p_frames_dir = out_runs_dir / primary["run_id"] / "frames"
+        # Only mirror JSON outputs at top-level (avoid duplicating large frame folders twice in git)
         p_outputs_dir = out_runs_dir / primary["run_id"] / "outputs"
-        for f in p_frames_dir.glob("*"):
-            if f.is_file():
-                shutil.copy2(f, out_frames_dir / f.name)
         for o in p_outputs_dir.glob("*"):
             if o.is_file():
                 shutil.copy2(o, out_reports_dir / o.name)

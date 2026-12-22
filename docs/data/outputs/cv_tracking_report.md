@@ -1,41 +1,42 @@
 # Local YOLO11 + ByteTrack Traffic & Tracking Report
 
-- **App Version:** `v1.7.0`
+- **App Version:** `v1.9.0`
 - **Analysis Type:** `functional` (`urban_traffic`)
 - **Model:** `yolo11n-obb+bytetrack (local)`
-- **Frames Analyzed:** `17`
+- **Frames Analyzed:** `68`
 - **Tracking Criteria:** `vehicle turning right`
-- **Generated (UTC):** `2026-12-22T06:58:02.320020+00:00`
+- **Generated (UTC):** `2026-12-22T10:12:37.262236+00:00`
 
 ## Key Metrics Summary
 
 | Metric | Value |
 |---|---|
-| Average Vehicles / Frame | **9.06** |
-| Peak Vehicles in Area | **18** |
+| Average Vehicles / Frame | **9.71** |
+| Peak Vehicles in Area | **20** |
 | Average Pedestrians / Frame | **0.0** |
 | Peak Pedestrians in Area | **0** |
 | Observed Traffic Violation Events | **0** |
-| Tracked Target Objects | **4** |
+| Tracked Target Objects | **5** |
 
 ## Executive Summary
 
-Local offline YOLO11 + ByteTrack processed 17 1fps frames in 8.0s. Detected an average of 9.06 vehicles/frame (peak 18) and 0.0 pedestrians/frame (peak 0), tracking 30 persistent multi-frame objects (turning_right=4, turning_left=0, straight=16, stopped=10).
+Local offline YOLO11 + ByteTrack processed 68 frames at 4.0 fps in 11.3s. Detected an average of 9.71 vehicles/frame (peak 20) and 0.0 pedestrians/frame (peak 0), tracking 44 persistent multi-frame objects (turning_right=5, turning_left=1, straight=26, stopped=12).
 
 ## Key Findings
 
-- Total persistent multi-frame tracks: 30 (highlighted targets: 4)
-- Vehicle maneuvers: 4 turning right, 0 turning left, 16 straight, 10 stopped
-- Peak vehicles observed simultaneously: 18 (avg 9.06/frame)
+- Total persistent multi-frame tracks: 44 (highlighted targets: 5)
+- Vehicle maneuvers: 5 turning right, 1 turning left, 26 straight, 12 stopped
+- Peak vehicles observed simultaneously: 20 (avg 9.71/frame)
 - Peak pedestrians observed simultaneously: 0 (avg 0.0/frame)
-- Total CPU processing time: 8.0s (100% local & offline)
+- Total CPU processing time: 11.3s (100% local & offline)
 
 ## Persistent Target Tracks
 
-- **`TRK-6`** (gray bus/truck) — matched `vehicle turning right` across frames `0010` to `0016` (7 frames)
-- **`TRK-11`** (gray bus/truck) — matched `vehicle turning right` across frames `0012` to `0017` (4 frames)
-- **`TRK-25`** (gray car) — matched `vehicle turning right` across frames `0001` to `0002` (2 frames)
-- **`TRK-26`** (black car) — matched `vehicle turning right` across frames `0002` to `0003` (2 frames)
+- **`TRK-6`** (gray car) — matched `vehicle turning right` across frames `0035` to `0061` (27 frames)
+- **`TRK-7`** (gray car) — matched `vehicle turning right` across frames `0036` to `0065` (24 frames)
+- **`TRK-8`** (gray car) — matched `vehicle turning right` across frames `0028` to `0051` (23 frames)
+- **`TRK-27`** (blue car) — matched `vehicle turning right` across frames `0001` to `0011` (10 frames)
+- **`TRK-37`** (gray car) — matched `vehicle turning right` across frames `0001` to `0006` (4 frames)
 
 ## Recommendations
 

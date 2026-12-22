@@ -278,27 +278,29 @@ def run_cv_tracking_stage(
         import cv2
 
         cap = cv2.VideoCapture(str(src_video))
-        fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
-        # Track at ~6-8 fps on CPU for smooth ByteTrack motion continuity
-        stride = max(1, int(round(fps / 6.0)))
+        video_fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+        manifest_fps = float(manifest.fps or (1.0 / manifest.interval_sec if manifest.interval_sec else 1.0))
+        # Track at >= max(manifest_fps * 2, 8.0) fps so ByteTrack stays locked smoothly at 4fps+
+        desired_track_fps = min(video_fps, max(8.0, manifest_fps * 2.0))
+        stride = max(1, int(round(video_fps / desired_track_fps)))
         target_timestamps = [
-            (f.frame_id, float(f.timestamp_sec if f.timestamp_sec is not None else i))
+            (f.frame_id, float(f.timestamp_sec if f.timestamp_sec is not None else i / manifest_fps))
             for i, f in enumerate(manifest.frames)
         ]
-        max_ts = max(ts for _, ts in target_timestamps) + 1.0
+        max_ts = max(ts for _, ts in target_timestamps) + (1.0 / max(1.0, manifest_fps)) + 0.5
         best_frame_delta: dict[str, float] = {fid: 9999.0 for fid, _ in target_timestamps}
 
         frame_idx = 0
         print(
             f"[cv-track] Running local YOLO11+ByteTrack on {src_video.name} "
-            f"(fps={fps:.1f}, stride={stride}, imgsz={imgsz})...",
+            f"(video_fps={video_fps:.1f}, target_fps={manifest_fps:.1f}, stride={stride}, imgsz={imgsz})...",
             flush=True,
         )
         while cap.isOpened():
             ok, frame_bgr = cap.read()
             if not ok:
                 break
-            cur_ts = frame_idx / fps
+            cur_ts = frame_idx / video_fps
             if cur_ts > max_ts:
                 break
             if frame_idx % stride == 0:
@@ -571,8 +573,9 @@ def run_cv_tracking_stage(
     straight_count = sum(1 for rid in persistent_rids if track_maneuver[rid] == "straight")
     stopped_count = sum(1 for rid in persistent_rids if track_maneuver[rid] == "stopped")
 
+    manifest_fps_label = manifest.fps or (round(1.0 / manifest.interval_sec, 2) if manifest.interval_sec else 1.0)
     exec_summary = (
-        f"Local offline YOLO11 + ByteTrack processed {len(records)} 1fps frames in {elapsed_total:.1f}s. "
+        f"Local offline YOLO11 + ByteTrack processed {len(records)} frames at {manifest_fps_label} fps in {elapsed_total:.1f}s. "
         f"Detected an average of {avg_veh} vehicles/frame (peak {peak_veh}) and {avg_ped} pedestrians/frame (peak {peak_ped}), "
         f"tracking {len(persistent_rids)} persistent multi-frame objects "
         f"(turning_right={right_turn_count}, turning_left={left_turn_count}, straight={straight_count}, stopped={stopped_count})."

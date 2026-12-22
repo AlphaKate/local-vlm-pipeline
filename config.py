@@ -43,18 +43,20 @@ if not OLLAMA_BASE_URL.startswith(("http://", "https://")):
 # qwen2.5vl:3b is non-thinking and significantly faster on CPU than thinking models
 DEFAULT_MAP_MODEL = "qwen2.5vl:3b"
 DEFAULT_REDUCE_MODEL = "qwen2.5vl:3b"
-DEFAULT_MAX_SIDE = 768
-DEFAULT_JPEG_QUALITY = 85
-DEFAULT_INTERVAL_SEC = 1.0  # 1 frame per second (configurable via config.json / GUI / CLI)
+DEFAULT_MAX_SIDE = 640
+DEFAULT_JPEG_QUALITY = 82
+DEFAULT_FPS = 4.0  # Configurable frames per second (4 fps = 1 frame every 0.25s)
+DEFAULT_INTERVAL_SEC = round(1.0 / DEFAULT_FPS, 4)
 DEFAULT_WINDOW_SIZE = 1
 DEFAULT_TIMEOUT_SEC = 600
 DEFAULT_GUI_HOST = "127.0.0.1"
 DEFAULT_GUI_PORT = 8765
 
 DEFAULT_RUNTIME_CONFIG: dict[str, Any] = {
+    "fps": DEFAULT_FPS,
     "interval_sec": DEFAULT_INTERVAL_SEC,
     "max_side": DEFAULT_MAX_SIDE,
-    "max_frames": 10,
+    "max_frames": 60,
     "map_model": DEFAULT_MAP_MODEL,
     "reduce_model": DEFAULT_REDUCE_MODEL,
     "analysis_type": "story",

@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 from config import (
+    DEFAULT_FPS,
     DEFAULT_INTERVAL_SEC,
     DEFAULT_JPEG_QUALITY,
     DEFAULT_MAX_SIDE,
@@ -126,14 +127,15 @@ def prepare_from_video(
     *,
     frames_dir: Path = WORK_FRAMES_DIR,
     manifest_path: Path = FRAMES_MANIFEST_PATH,
-    interval_sec: float = DEFAULT_INTERVAL_SEC,
+    fps: float | None = None,
+    interval_sec: float | None = None,
     scene_threshold: float | None = None,
     max_side: int = DEFAULT_MAX_SIDE,
     max_frames: int | None = None,
     start_sec: float | None = None,
     duration_sec: float | None = None,
 ) -> FramesManifest:
-    """Extract chronological frames from a local video using ffmpeg, then resize and number."""
+    """Extract chronological frames from a local video at configurable FPS (or interval_sec)."""
     if not video_path.is_file():
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
@@ -144,8 +146,19 @@ def prepare_from_video(
             "Install ffmpeg to extract frames from videos."
         )
 
-    if interval_sec <= 0:
-        raise ValueError("interval_sec must be > 0")
+    if fps is not None:
+        if fps <= 0:
+            raise ValueError("fps must be > 0")
+        effective_fps = float(fps)
+        effective_interval = round(1.0 / effective_fps, 4)
+    elif interval_sec is not None:
+        if interval_sec <= 0:
+            raise ValueError("interval_sec must be > 0")
+        effective_interval = float(interval_sec)
+        effective_fps = round(1.0 / effective_interval, 4)
+    else:
+        effective_fps = float(DEFAULT_FPS)
+        effective_interval = round(1.0 / effective_fps, 4)
 
     _clear_directory(frames_dir)
     frames: list[FrameInfo] = []
@@ -161,7 +174,7 @@ def prepare_from_video(
             vf = f"select='eq(n,0)+gt(scene,{scene_threshold})',{scale_filter}"
             extra_args = ["-vsync", "vfr"]
         else:
-            vf = f"fps=1/{interval_sec},{scale_filter}"
+            vf = f"fps={effective_fps},{scale_filter}"
             extra_args = []
 
         cmd = [ffmpeg, "-hide_banner", "-loglevel", "error"]
@@ -183,7 +196,7 @@ def prepare_from_video(
         if not extracted:
             raise RuntimeError(
                 f"ffmpeg extracted 0 frames from {video_path}. "
-                "Try lowering --scene-threshold or adjusting --interval / --start."
+                "Try lowering --scene-threshold or adjusting --fps / --interval / --start."
             )
 
         base_offset = float(start_sec or 0.0)
@@ -193,7 +206,7 @@ def prepare_from_video(
             out_path = frames_dir / out_name
             width, height = _resize_and_save_jpeg(raw_path, out_path, max_side=max_side)
             ts = (
-                round(base_offset + (idx - 1) * interval_sec, 2)
+                round(base_offset + (idx - 1) / effective_fps, 3)
                 if scene_threshold is None
                 else None
             )
@@ -212,7 +225,8 @@ def prepare_from_video(
     manifest = FramesManifest(
         source_type="video",
         source=str(video_path.resolve()),
-        interval_sec=None if scene_threshold is not None else interval_sec,
+        fps=None if scene_threshold is not None else effective_fps,
+        interval_sec=None if scene_threshold is not None else effective_interval,
         max_side=max_side,
         frame_count=len(frames),
         frames=frames,

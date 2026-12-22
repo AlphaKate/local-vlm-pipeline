@@ -1,12 +1,12 @@
 {
   "title": "Local YOLO11 + ByteTrack Traffic & Tracking Report",
-  "executive_summary": "Local offline YOLO11 + ByteTrack processed 5 1fps frames in 2.5s. Detected an average of 10.8 vehicles/frame (peak 12) and 0.0 pedestrians/frame (peak 0), tracking 11 persistent multi-frame objects (turning_right=0, turning_left=0, straight=1, stopped=10). No vehicle strictly matched 'vehicle turning right' in this clip; displaying top 1 longest-tracked active vehicles instead.",
+  "executive_summary": "Local offline YOLO11 + ByteTrack processed 40 frames at 4.0 fps in 7.0s. Detected an average of 12.85 vehicles/frame (peak 15) and 0.0 pedestrians/frame (peak 0), tracking 22 persistent multi-frame objects (turning_right=0, turning_left=0, straight=10, stopped=12). No vehicle strictly matched 'vehicle turning right' in this clip; displaying top 5 longest-tracked active vehicles instead.",
   "key_findings": [
-    "Total persistent multi-frame tracks: 11 (highlighted targets: 1)",
-    "Vehicle maneuvers: 0 turning right, 0 turning left, 1 straight, 10 stopped",
-    "Peak vehicles observed simultaneously: 12 (avg 10.8/frame)",
+    "Total persistent multi-frame tracks: 22 (highlighted targets: 5)",
+    "Vehicle maneuvers: 0 turning right, 0 turning left, 10 straight, 12 stopped",
+    "Peak vehicles observed simultaneously: 15 (avg 12.85/frame)",
     "Peak pedestrians observed simultaneously: 0 (avg 0.0/frame)",
-    "Total CPU processing time: 2.5s (100% local & offline)"
+    "Total CPU processing time: 7.0s (100% local & offline)"
   ],
   "recommendations": [
     "Click any TRK-N badge below or in the Frame Studio to highlight its exact moving trajectory across frames.",
@@ -16,63 +16,775 @@
     "Top-down aerial angles with very small distant cars may miss tiny vehicles below ~12px.",
     "Traffic violations require lane/signal geometry calibration and are therefore left empty unless visually confirmed."
   ],
-  "app_version": "1.7.0",
+  "app_version": "1.9.0",
   "analysis_type": "functional",
   "preset": "urban_traffic",
   "custom_prompt": "Local offline YOLO11 + ByteTrack vehicle/pedestrian detection & tracking",
   "track_criteria": "vehicle turning right",
   "language": "en",
   "model": "yolo11n-obb+bytetrack (local)",
-  "frame_count": 5,
-  "avg_vehicle_count": 10.8,
-  "peak_vehicle_count": 12,
+  "frame_count": 40,
+  "avg_vehicle_count": 12.85,
+  "peak_vehicle_count": 15,
   "avg_pedestrian_count": 0.0,
   "peak_pedestrian_count": 0,
   "total_violation_events": 0,
   "violations": [],
   "tracks": [
     {
-      "track_id": "TRK-11",
+      "track_id": "TRK-12",
       "description": "gray car",
       "matched_criteria": "active tracked car (straight)",
-      "first_frame_id": "0003",
-      "last_frame_id": "0005",
-      "frame_count": 3,
+      "first_frame_id": "0020",
+      "last_frame_id": "0034",
+      "frame_count": 15,
       "trajectory": [
         {
-          "frame_id": "0003",
-          "timestamp_sec": 2.0,
+          "frame_id": "0020",
+          "timestamp_sec": 4.75,
           "status": "newly_matched",
           "maneuver": "straight",
           "bbox_1000": [
+            589,
+            901,
+            620,
+            993
+          ]
+        },
+        {
+          "frame_id": "0021",
+          "timestamp_sec": 5.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            590,
+            842,
+            621,
+            936
+          ]
+        },
+        {
+          "frame_id": "0022",
+          "timestamp_sec": 5.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            591,
+            777,
+            622,
+            874
+          ]
+        },
+        {
+          "frame_id": "0023",
+          "timestamp_sec": 5.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            592,
+            710,
+            623,
+            810
+          ]
+        },
+        {
+          "frame_id": "0024",
+          "timestamp_sec": 5.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            592,
+            647,
+            622,
+            745
+          ]
+        },
+        {
+          "frame_id": "0025",
+          "timestamp_sec": 6.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            593,
+            584,
+            622,
+            682
+          ]
+        },
+        {
+          "frame_id": "0026",
+          "timestamp_sec": 6.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            593,
+            520,
+            622,
+            620
+          ]
+        },
+        {
+          "frame_id": "0027",
+          "timestamp_sec": 6.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            592,
+            455,
+            622,
+            558
+          ]
+        },
+        {
+          "frame_id": "0028",
+          "timestamp_sec": 6.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            592,
+            389,
+            622,
+            495
+          ]
+        },
+        {
+          "frame_id": "0029",
+          "timestamp_sec": 7.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            593,
+            323,
+            623,
+            431
+          ]
+        },
+        {
+          "frame_id": "0030",
+          "timestamp_sec": 7.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            593,
+            260,
+            623,
+            366
+          ]
+        },
+        {
+          "frame_id": "0031",
+          "timestamp_sec": 7.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            594,
+            195,
+            622,
+            298
+          ]
+        },
+        {
+          "frame_id": "0032",
+          "timestamp_sec": 7.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            594,
+            126,
+            622,
+            227
+          ]
+        },
+        {
+          "frame_id": "0033",
+          "timestamp_sec": 8.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            593,
+            61,
+            622,
+            164
+          ]
+        },
+        {
+          "frame_id": "0034",
+          "timestamp_sec": 8.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            595,
+            3,
+            620,
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "TRK-13",
+      "description": "red car",
+      "matched_criteria": "active tracked car (straight)",
+      "first_frame_id": "0014",
+      "last_frame_id": "0026",
+      "frame_count": 13,
+      "trajectory": [
+        {
+          "frame_id": "0014",
+          "timestamp_sec": 3.25,
+          "status": "newly_matched",
+          "maneuver": "straight",
+          "bbox_1000": [
+            585,
+            852,
+            619,
+            974
+          ]
+        },
+        {
+          "frame_id": "0015",
+          "timestamp_sec": 3.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            586,
+            788,
+            618,
+            906
+          ]
+        },
+        {
+          "frame_id": "0016",
+          "timestamp_sec": 3.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            587,
+            717,
+            619,
+            832
+          ]
+        },
+        {
+          "frame_id": "0017",
+          "timestamp_sec": 4.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            586,
+            643,
+            620,
+            760
+          ]
+        },
+        {
+          "frame_id": "0018",
+          "timestamp_sec": 4.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            587,
+            574,
+            619,
+            689
+          ]
+        },
+        {
+          "frame_id": "0019",
+          "timestamp_sec": 4.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            585,
+            502,
+            619,
+            621
+          ]
+        },
+        {
+          "frame_id": "0020",
+          "timestamp_sec": 4.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            587,
+            433,
+            618,
+            551
+          ]
+        },
+        {
+          "frame_id": "0021",
+          "timestamp_sec": 5.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            589,
+            369,
+            618,
+            481
+          ]
+        },
+        {
+          "frame_id": "0022",
+          "timestamp_sec": 5.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            590,
+            305,
+            618,
+            413
+          ]
+        },
+        {
+          "frame_id": "0023",
+          "timestamp_sec": 5.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            591,
+            238,
+            619,
+            342
+          ]
+        },
+        {
+          "frame_id": "0024",
+          "timestamp_sec": 5.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            588,
+            160,
+            620,
+            274
+          ]
+        },
+        {
+          "frame_id": "0025",
+          "timestamp_sec": 6.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            591,
+            88,
+            620,
+            191
+          ]
+        },
+        {
+          "frame_id": "0026",
+          "timestamp_sec": 6.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            592,
+            14,
+            619,
+            117
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "TRK-14",
+      "description": "black car",
+      "matched_criteria": "active tracked car (straight)",
+      "first_frame_id": "0006",
+      "last_frame_id": "0017",
+      "frame_count": 12,
+      "trajectory": [
+        {
+          "frame_id": "0006",
+          "timestamp_sec": 1.25,
+          "status": "newly_matched",
+          "maneuver": "straight",
+          "bbox_1000": [
+            545,
+            945,
+            569,
+            988
+          ]
+        },
+        {
+          "frame_id": "0007",
+          "timestamp_sec": 1.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            543,
+            893,
+            570,
+            945
+          ]
+        },
+        {
+          "frame_id": "0008",
+          "timestamp_sec": 1.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            828,
+            570,
+            888
+          ]
+        },
+        {
+          "frame_id": "0009",
+          "timestamp_sec": 2.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
             542,
-            763,
+            762,
             569,
             827
           ]
         },
         {
-          "frame_id": "0004",
+          "frame_id": "0010",
+          "timestamp_sec": 2.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            691,
+            570,
+            763
+          ]
+        },
+        {
+          "frame_id": "0011",
+          "timestamp_sec": 2.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            629,
+            570,
+            710
+          ]
+        },
+        {
+          "frame_id": "0012",
+          "timestamp_sec": 2.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            555,
+            570,
+            641
+          ]
+        },
+        {
+          "frame_id": "0013",
           "timestamp_sec": 3.0,
           "status": "continuing",
           "maneuver": "straight",
           "bbox_1000": [
             541,
-            494,
+            489,
             570,
-            578
+            581
           ]
         },
         {
-          "frame_id": "0005",
-          "timestamp_sec": 4.0,
+          "frame_id": "0014",
+          "timestamp_sec": 3.25,
           "status": "continuing",
           "maneuver": "straight",
           "bbox_1000": [
             541,
-            232,
+            424,
+            569,
+            519
+          ]
+        },
+        {
+          "frame_id": "0015",
+          "timestamp_sec": 3.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            541,
+            358,
+            569,
+            453
+          ]
+        },
+        {
+          "frame_id": "0016",
+          "timestamp_sec": 3.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            542,
+            295,
             568,
-            324
+            386
+          ]
+        },
+        {
+          "frame_id": "0017",
+          "timestamp_sec": 4.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            542,
+            228,
+            568,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "TRK-15",
+      "description": "gray car",
+      "matched_criteria": "active tracked car (straight)",
+      "first_frame_id": "0027",
+      "last_frame_id": "0036",
+      "frame_count": 10,
+      "trajectory": [
+        {
+          "frame_id": "0027",
+          "timestamp_sec": 6.5,
+          "status": "newly_matched",
+          "maneuver": "straight",
+          "bbox_1000": [
+            443,
+            923,
+            471,
+            985
+          ]
+        },
+        {
+          "frame_id": "0028",
+          "timestamp_sec": 6.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            445,
+            832,
+            472,
+            894
+          ]
+        },
+        {
+          "frame_id": "0029",
+          "timestamp_sec": 7.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            444,
+            727,
+            473,
+            797
+          ]
+        },
+        {
+          "frame_id": "0030",
+          "timestamp_sec": 7.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            444,
+            623,
+            474,
+            702
+          ]
+        },
+        {
+          "frame_id": "0031",
+          "timestamp_sec": 7.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            445,
+            527,
+            475,
+            608
+          ]
+        },
+        {
+          "frame_id": "0032",
+          "timestamp_sec": 7.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            448,
+            431,
+            476,
+            511
+          ]
+        },
+        {
+          "frame_id": "0033",
+          "timestamp_sec": 8.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            449,
+            338,
+            475,
+            416
+          ]
+        },
+        {
+          "frame_id": "0034",
+          "timestamp_sec": 8.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            449,
+            242,
+            475,
+            325
+          ]
+        },
+        {
+          "frame_id": "0035",
+          "timestamp_sec": 8.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            451,
+            154,
+            474,
+            232
+          ]
+        },
+        {
+          "frame_id": "0036",
+          "timestamp_sec": 8.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            451,
+            48,
+            476,
+            135
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "TRK-16",
+      "description": "red car",
+      "matched_criteria": "active tracked car (straight)",
+      "first_frame_id": "0020",
+      "last_frame_id": "0029",
+      "frame_count": 9,
+      "trajectory": [
+        {
+          "frame_id": "0020",
+          "timestamp_sec": 4.75,
+          "status": "newly_matched",
+          "maneuver": "straight",
+          "bbox_1000": [
+            448,
+            813,
+            480,
+            928
+          ]
+        },
+        {
+          "frame_id": "0021",
+          "timestamp_sec": 5.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            449,
+            711,
+            481,
+            826
+          ]
+        },
+        {
+          "frame_id": "0022",
+          "timestamp_sec": 5.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            449,
+            610,
+            484,
+            735
+          ]
+        },
+        {
+          "frame_id": "0023",
+          "timestamp_sec": 5.5,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            450,
+            515,
+            485,
+            639
+          ]
+        },
+        {
+          "frame_id": "0024",
+          "timestamp_sec": 5.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            451,
+            424,
+            485,
+            544
+          ]
+        },
+        {
+          "frame_id": "0025",
+          "timestamp_sec": 6.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            453,
+            336,
+            485,
+            452
+          ]
+        },
+        {
+          "frame_id": "0026",
+          "timestamp_sec": 6.25,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            453,
+            240,
+            485,
+            357
+          ]
+        },
+        {
+          "frame_id": "0028",
+          "timestamp_sec": 6.75,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            457,
+            53,
+            487,
+            160
+          ]
+        },
+        {
+          "frame_id": "0029",
+          "timestamp_sec": 7.0,
+          "status": "continuing",
+          "maneuver": "straight",
+          "bbox_1000": [
+            453,
+            0,
+            486,
+            84
           ]
         }
       ]
@@ -95,6 +807,45 @@
     {
       "frame_id": "0002",
       "file": "0002.jpg",
+      "timestamp_sec": 0.25,
+      "vehicle_count": 9,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 9 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=9).",
+      "custom_findings": [
+        "Persistent tracks in frame: 9"
+      ]
+    },
+    {
+      "frame_id": "0003",
+      "file": "0003.jpg",
+      "timestamp_sec": 0.5,
+      "vehicle_count": 10,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 10 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=10).",
+      "custom_findings": [
+        "Persistent tracks in frame: 10"
+      ]
+    },
+    {
+      "frame_id": "0004",
+      "file": "0004.jpg",
+      "timestamp_sec": 0.75,
+      "vehicle_count": 10,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 10 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=10).",
+      "custom_findings": [
+        "Persistent tracks in frame: 10"
+      ]
+    },
+    {
+      "frame_id": "0005",
+      "file": "0005.jpg",
       "timestamp_sec": 1.0,
       "vehicle_count": 10,
       "pedestrian_count": 0,
@@ -106,9 +857,9 @@
       ]
     },
     {
-      "frame_id": "0003",
-      "file": "0003.jpg",
-      "timestamp_sec": 2.0,
+      "frame_id": "0006",
+      "file": "0006.jpg",
+      "timestamp_sec": 1.25,
       "vehicle_count": 11,
       "pedestrian_count": 0,
       "violation_count": 0,
@@ -119,9 +870,22 @@
       ]
     },
     {
-      "frame_id": "0004",
-      "file": "0004.jpg",
-      "timestamp_sec": 3.0,
+      "frame_id": "0007",
+      "file": "0007.jpg",
+      "timestamp_sec": 1.5,
+      "vehicle_count": 11,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 11 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=10, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 11"
+      ]
+    },
+    {
+      "frame_id": "0008",
+      "file": "0008.jpg",
+      "timestamp_sec": 1.75,
       "vehicle_count": 12,
       "pedestrian_count": 0,
       "violation_count": 0,
@@ -132,18 +896,421 @@
       ]
     },
     {
-      "frame_id": "0005",
-      "file": "0005.jpg",
-      "timestamp_sec": 4.0,
+      "frame_id": "0009",
+      "file": "0009.jpg",
+      "timestamp_sec": 2.0,
       "vehicle_count": 12,
       "pedestrian_count": 0,
       "violation_count": 0,
       "tracked_count": 1,
-      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=10, straight=2).",
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
       "custom_findings": [
-        "Persistent tracks in frame: 11"
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0010",
+      "file": "0010.jpg",
+      "timestamp_sec": 2.25,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0011",
+      "file": "0011.jpg",
+      "timestamp_sec": 2.5,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0012",
+      "file": "0012.jpg",
+      "timestamp_sec": 2.75,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0013",
+      "file": "0013.jpg",
+      "timestamp_sec": 3.0,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0014",
+      "file": "0014.jpg",
+      "timestamp_sec": 3.25,
+      "vehicle_count": 13,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 13 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=2).",
+      "custom_findings": [
+        "Persistent tracks in frame: 13"
+      ]
+    },
+    {
+      "frame_id": "0015",
+      "file": "0015.jpg",
+      "timestamp_sec": 3.5,
+      "vehicle_count": 13,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 13 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=2).",
+      "custom_findings": [
+        "Persistent tracks in frame: 13"
+      ]
+    },
+    {
+      "frame_id": "0016",
+      "file": "0016.jpg",
+      "timestamp_sec": 3.75,
+      "vehicle_count": 13,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 13 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=2).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0017",
+      "file": "0017.jpg",
+      "timestamp_sec": 4.0,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=10, straight=2).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0018",
+      "file": "0018.jpg",
+      "timestamp_sec": 4.25,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0019",
+      "file": "0019.jpg",
+      "timestamp_sec": 4.5,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=1).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0020",
+      "file": "0020.jpg",
+      "timestamp_sec": 4.75,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0021",
+      "file": "0021.jpg",
+      "timestamp_sec": 5.0,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0022",
+      "file": "0022.jpg",
+      "timestamp_sec": 5.25,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 15"
+      ]
+    },
+    {
+      "frame_id": "0023",
+      "file": "0023.jpg",
+      "timestamp_sec": 5.5,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 15"
+      ]
+    },
+    {
+      "frame_id": "0024",
+      "file": "0024.jpg",
+      "timestamp_sec": 5.75,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 15"
+      ]
+    },
+    {
+      "frame_id": "0025",
+      "file": "0025.jpg",
+      "timestamp_sec": 6.0,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0026",
+      "file": "0026.jpg",
+      "timestamp_sec": 6.25,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 15"
+      ]
+    },
+    {
+      "frame_id": "0027",
+      "file": "0027.jpg",
+      "timestamp_sec": 6.5,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0028",
+      "file": "0028.jpg",
+      "timestamp_sec": 6.75,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=10, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0029",
+      "file": "0029.jpg",
+      "timestamp_sec": 7.0,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 3,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (3 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 15"
+      ]
+    },
+    {
+      "frame_id": "0030",
+      "file": "0030.jpg",
+      "timestamp_sec": 7.25,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0031",
+      "file": "0031.jpg",
+      "timestamp_sec": 7.5,
+      "vehicle_count": 12,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 12 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=9, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 12"
+      ]
+    },
+    {
+      "frame_id": "0032",
+      "file": "0032.jpg",
+      "timestamp_sec": 7.75,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 13"
+      ]
+    },
+    {
+      "frame_id": "0033",
+      "file": "0033.jpg",
+      "timestamp_sec": 8.0,
+      "vehicle_count": 13,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 13 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=10, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 13"
+      ]
+    },
+    {
+      "frame_id": "0034",
+      "file": "0034.jpg",
+      "timestamp_sec": 8.25,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 2,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (2 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 15"
+      ]
+    },
+    {
+      "frame_id": "0035",
+      "file": "0035.jpg",
+      "timestamp_sec": 8.5,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0036",
+      "file": "0036.jpg",
+      "timestamp_sec": 8.75,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 1,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (1 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0037",
+      "file": "0037.jpg",
+      "timestamp_sec": 9.0,
+      "vehicle_count": 13,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 13 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=11, straight=2).",
+      "custom_findings": [
+        "Persistent tracks in frame: 13"
+      ]
+    },
+    {
+      "frame_id": "0038",
+      "file": "0038.jpg",
+      "timestamp_sec": 9.25,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0039",
+      "file": "0039.jpg",
+      "timestamp_sec": 9.5,
+      "vehicle_count": 14,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 14 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=11, straight=3).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
+      ]
+    },
+    {
+      "frame_id": "0040",
+      "file": "0040.jpg",
+      "timestamp_sec": 9.75,
+      "vehicle_count": 15,
+      "pedestrian_count": 0,
+      "violation_count": 0,
+      "tracked_count": 0,
+      "frame_summary": "YOLO11+ByteTrack detected 15 vehicles and 0 pedestrians (0 active target tracks; maneuvers: stopped=11, straight=4).",
+      "custom_findings": [
+        "Persistent tracks in frame: 14"
       ]
     }
   ],
-  "created_at": "2026-12-22T06:57:54.260412+00:00"
+  "created_at": "2026-12-22T10:12:45.152867+00:00"
 }

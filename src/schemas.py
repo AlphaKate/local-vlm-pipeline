@@ -67,6 +67,7 @@ class FrameInfo(BaseModel):
 class FramesManifest(BaseModel):
     source_type: Literal["images", "video"]
     source: str
+    fps: float | None = None
     interval_sec: float | None = None
     max_side: int
     frame_count: int

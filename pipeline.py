@@ -8,6 +8,7 @@ from pathlib import Path
 
 from config import (
     APP_VERSION,
+    DEFAULT_FPS,
     DEFAULT_GUI_HOST,
     DEFAULT_GUI_PORT,
     DEFAULT_INTERVAL_SEC,
@@ -58,7 +59,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
     print(f"Installed models: {models}")
     print(f"FFmpeg          : {ffmpeg or 'NOT FOUND'}")
     print(f"yt-dlp          : {ytdlp_status}")
-    print(f"Default interval: {cfg['interval_sec']}s (1 frame every {cfg['interval_sec']}s)")
+    print(f"Default sampling: {cfg.get('fps', DEFAULT_FPS)} fps (interval={cfg['interval_sec']}s)")
     print(f"Default analysis: {cfg['analysis_type']}")
     return 0
 
@@ -110,6 +111,7 @@ def _cmd_prepare(args: argparse.Namespace) -> int:
             Path(args.video),
             frames_dir=WORK_FRAMES_DIR,
             manifest_path=FRAMES_MANIFEST_PATH,
+            fps=args.fps,
             interval_sec=args.interval,
             scene_threshold=args.scene_threshold,
             max_side=args.max_side,
@@ -130,7 +132,7 @@ def _cmd_prepare(args: argparse.Namespace) -> int:
 
     print(
         f"[prepare] Prepared {manifest.frame_count} frames in {WORK_FRAMES_DIR} "
-        f"(interval={manifest.interval_sec}s, manifest: {FRAMES_MANIFEST_PATH})"
+        f"(fps={manifest.fps}, interval={manifest.interval_sec}s, manifest: {FRAMES_MANIFEST_PATH})"
     )
     return 0
 
@@ -215,6 +217,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             video_path,
             frames_dir=WORK_FRAMES_DIR,
             manifest_path=FRAMES_MANIFEST_PATH,
+            fps=args.fps,
             interval_sec=args.interval,
             scene_threshold=args.scene_threshold,
             max_side=args.max_side,
@@ -332,15 +335,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_yt.set_defaults(func=_cmd_fetch_youtube)
 
     # prepare
-    p_prep = sub.add_parser("prepare", help="Stage 1: Prepare chronological resized frames (default: 1 frame/sec).")
+    p_prep = sub.add_parser("prepare", help="Stage 1: Prepare chronological resized frames (configurable FPS).")
     group = p_prep.add_mutually_exclusive_group(required=True)
     group.add_argument("--images", help="Directory of input images")
     group.add_argument("--video", help="Path to local video file")
     p_prep.add_argument(
+        "--fps",
+        type=float,
+        default=None,
+        help=f"Frames per second to extract (default from config: {cfg.get('fps', DEFAULT_FPS)} fps)",
+    )
+    p_prep.add_argument(
         "--interval",
         type=float,
-        default=float(cfg.get("interval_sec", DEFAULT_INTERVAL_SEC)),
-        help="Seconds between frames (default: 1.0 from config)",
+        default=None,
+        help="Optional seconds between frames (overrides default when --fps is omitted)",
     )
     p_prep.add_argument("--scene-threshold", type=float, default=None)
     p_prep.add_argument("--max-side", type=int, default=int(cfg.get("max_side", DEFAULT_MAX_SIDE)))
@@ -397,7 +406,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--max-height", type=int, default=720)
     p_run.add_argument("--yt-start", default=None)
     p_run.add_argument("--yt-end", default=None)
-    p_run.add_argument("--interval", type=float, default=float(cfg.get("interval_sec", DEFAULT_INTERVAL_SEC)))
+    p_run.add_argument("--fps", type=float, default=None, help=f"Frames per second (default: {cfg.get('fps', DEFAULT_FPS)})")
+    p_run.add_argument("--interval", type=float, default=None)
     p_run.add_argument("--scene-threshold", type=float, default=None)
     p_run.add_argument("--max-side", type=int, default=int(cfg.get("max_side", DEFAULT_MAX_SIDE)))
     p_run.add_argument("--max-frames", type=int, default=int(cfg.get("max_frames", 10)))

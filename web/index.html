@@ -88,26 +88,26 @@
           Reads chronological images from <code>input/images/</code> (<span id="imagesCountLabel">0</span> files found).
         </div>
 
-        <!-- Frame Interval (1 frame per second default) -->
+        <!-- Configurable Sampling Rate (Frames Per Second) -->
         <div class="m3-field">
           <div class="m3-label-row">
-            <label for="intervalSec">Frame Interval (seconds)</label>
-            <span class="m3-caption">Default: 1 frame / sec</span>
+            <label for="fpsInput">Sampling Rate (Frames / Second)</label>
+            <span class="m3-caption">Default: 4 fps</span>
           </div>
-          <div class="m3-chip-row" id="intervalChips">
-            <button type="button" class="m3-chip" data-interval="0.5">0.5s</button>
-            <button type="button" class="m3-chip active" data-interval="1">1s (1 fps)</button>
-            <button type="button" class="m3-chip" data-interval="2">2s</button>
-            <button type="button" class="m3-chip" data-interval="5">5s</button>
+          <div class="m3-chip-row" id="fpsChips">
+            <button type="button" class="m3-chip" data-fps="1">1 fps</button>
+            <button type="button" class="m3-chip" data-fps="2">2 fps</button>
+            <button type="button" class="m3-chip active" data-fps="4">4 fps</button>
+            <button type="button" class="m3-chip" data-fps="6">6 fps</button>
           </div>
           <div class="m3-row-3">
             <div>
-              <label class="mini-label" for="intervalSec">Interval (s)</label>
-              <input id="intervalSec" type="number" min="0.2" step="0.1" value="1.0" class="m3-input" />
+              <label class="mini-label" for="fpsInput">FPS</label>
+              <input id="fpsInput" type="number" min="0.2" max="30" step="0.5" value="4" class="m3-input" />
             </div>
             <div>
               <label class="mini-label" for="maxFrames">Max Frames</label>
-              <input id="maxFrames" type="number" min="1" max="300" value="10" class="m3-input" />
+              <input id="maxFrames" type="number" min="1" max="500" value="60" class="m3-input" />
             </div>
             <div>
               <label class="mini-label" for="maxSide">Max px</label>
@@ -261,7 +261,7 @@
           <div class="m3-stage-toolbar">
             <div class="m3-toolbar-group">
               <button id="btnPrevFrame" class="m3-icon-btn" title="Previous frame">&lsaquo;</button>
-              <button id="btnPlayPause" class="m3-btn m3-btn--tonal m3-btn--sm" type="button">Play 1fps</button>
+              <button id="btnPlayPause" class="m3-btn m3-btn--tonal m3-btn--sm" type="button">Play 4fps</button>
               <button id="btnNextFrame" class="m3-icon-btn" title="Next frame">&rsaquo;</button>
               <span id="frameCounterLabel" class="m3-title-small">No frames prepared</span>
             </div>

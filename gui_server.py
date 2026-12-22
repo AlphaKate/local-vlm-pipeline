@@ -219,16 +219,24 @@ def _collect_state(ollama_url: str = OLLAMA_BASE_URL) -> dict[str, Any]:
 
 def _execute_prepare(params: dict[str, Any]) -> dict[str, Any]:
     source_type = params.get("source_type", "video")
-    interval_sec = float(params.get("interval_sec", 1.0))
-    max_side = int(params.get("max_side", 768))
+    fps_raw = params.get("fps")
+    interval_raw = params.get("interval_sec")
+    if fps_raw not in (None, "", 0, "0"):
+        fps = float(fps_raw)
+        interval_sec = round(1.0 / fps, 4)
+    else:
+        interval_sec = float(interval_raw or 0.25)
+        fps = round(1.0 / interval_sec, 4)
+    max_side = int(params.get("max_side", 640))
     max_frames_raw = params.get("max_frames")
     max_frames = int(max_frames_raw) if max_frames_raw not in (None, "", 0, "0") else None
 
     save_runtime_config(
         {
+            "fps": fps,
             "interval_sec": interval_sec,
             "max_side": max_side,
-            "max_frames": max_frames or 10,
+            "max_frames": max_frames or 60,
         }
     )
 
@@ -244,10 +252,10 @@ def _execute_prepare(params: dict[str, Any]) -> dict[str, Any]:
             start_time=params.get("yt_start") or None,
             end_time=params.get("yt_end") or None,
         )
-        JOB_MANAGER.log(f"[prepare] Extracting frames every {interval_sec}s from {video_path.name}...", stage="preparing")
+        JOB_MANAGER.log(f"[prepare] Extracting frames at {fps} fps from {video_path.name}...", stage="preparing")
         manifest = prepare_from_video(
             video_path,
-            interval_sec=interval_sec,
+            fps=fps,
             max_side=max_side,
             max_frames=max_frames,
         )
@@ -264,18 +272,18 @@ def _execute_prepare(params: dict[str, Any]) -> dict[str, Any]:
         if video_path is None:
             raise ValueError("Select a valid local video file from input/videos/.")
         JOB_MANAGER.log(
-            f"[prepare] Extracting frames every {interval_sec}s (max {max_frames or 'all'}) from {video_path.name}...",
+            f"[prepare] Extracting frames at {fps} fps (max {max_frames or 'all'}) from {video_path.name}...",
             stage="preparing",
         )
         manifest = prepare_from_video(
             video_path,
-            interval_sec=interval_sec,
+            fps=fps,
             max_side=max_side,
             max_frames=max_frames,
         )
 
     JOB_MANAGER.log(
-        f"[prepare] Ready: {manifest.frame_count} frames extracted at {interval_sec}s interval.",
+        f"[prepare] Ready: {manifest.frame_count} frames extracted at {fps} fps.",
         stage="prepared",
         progress=manifest.frame_count,
         total=manifest.frame_count,

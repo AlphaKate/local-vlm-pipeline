@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageDraw
 
-from config import APP_VERSION, DEFAULT_INTERVAL_SEC, VERSION_PATH, find_ffmpeg
+from config import APP_VERSION, DEFAULT_FPS, DEFAULT_INTERVAL_SEC, VERSION_PATH, find_ffmpeg
 from gui_server import create_server
 from src.cv_tracker import classify_maneuver
 from src.export_pages import export_static_pages
@@ -368,7 +368,8 @@ class FakeFunctionalOllamaClient:
 
 
 def test_default_interval_is_one_second() -> None:
-    assert DEFAULT_INTERVAL_SEC == 1.0
+    assert DEFAULT_FPS == 4.0
+    assert DEFAULT_INTERVAL_SEC == 0.25
 
 
 def test_functional_urban_analytics_tracking_and_resume(tmp_path: Path) -> None:

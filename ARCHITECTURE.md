@@ -1,7 +1,7 @@
 # Local VLM Pipeline — Software Architecture
 
-> **Version:** `v1.8.0`  
-> **Runtime:** Python 3.12 · Local Ollama (`127.0.0.1:11434`) · Local YOLO11-OBB + ByteTrack (CPU PyTorch) · FFmpeg · Google Material Design 3 Web App  
+> **Version:** `v1.9.0`  
+> **Runtime:** Python 3.12 · Local Ollama (`127.0.0.1:11434`) · Local YOLO11-OBB + ByteTrack (CPU PyTorch) · FFmpeg (Configurable FPS, default `4 fps`) · Google Material Design 3 Web App  
 > **Primary Goal:** 100% local, offline-capable hybrid visual intelligence combining **YOLO11-OBB + ByteTrack** (real-time aerial/street vehicle detection & persistent tracking) with **Local VLM (`qwen2.5vl:3b`)** (grounded English storytelling, OCR, and high-level scene understanding).
 
 ---
