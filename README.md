@@ -3,6 +3,10 @@
 100% local Map-Reduce pipeline running on **Ollama** (`http://127.0.0.1:11434`) with **`qwen2.5vl:3b`** (fast CPU default; `qwen3-vl:4b` also supported via `--map-model`/`--reduce-model`) and **FFmpeg**.
 No images or frames are ever uploaded to the cloud. (Only the optional `fetch-youtube` command accesses the network to download a public test video into `input/videos/`.)
 
+- **Live Results Viewer (GitHub Pages):** https://alphakate.github.io/local-vlm-pipeline/
+- **System Architecture & Dynamic Flows:** See [ARCHITECTURE.md](./ARCHITECTURE.md)
+- **Release History:** See [CHANGELOG.md](./CHANGELOG.md)
+
 ## Project Structure
 
 ```text

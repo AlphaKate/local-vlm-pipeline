@@ -3,6 +3,11 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.6.0] - 2026-12-22
+### Added
+- Comprehensive English software architecture document (`ARCHITECTURE.md`) featuring Mermaid system architecture diagrams, end-to-end dynamic execution sequence diagram, cross-frame vehicle tracking state machine, crash-safe Resume flowchart, dual-mode live/static GUI routing diagram, Pydantic ER data model, and measured CPU latency benchmark chart.
+- Linked `ARCHITECTURE.md`, `CHANGELOG.md`, and live GitHub Pages URL from `README.md`.
+
 ## [v1.5.0] - 2026-12-22
 ### Added
 - Added third analyzed video to the preserved multi-video database: **Dubai Road Sky View** (`m3jxoEXnAxQ`, 1fps frames, local Map-Reduce English story & validated JSON, clickable YouTube source URL in GUI).
