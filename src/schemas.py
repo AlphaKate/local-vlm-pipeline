@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator
 
+from config import APP_VERSION
+
 
 _PLACEHOLDER_VALUES = {
     "none",
@@ -168,6 +170,7 @@ class ReduceModelResponse(BaseModel):
 class StructuredStoryOutput(ReduceModelResponse):
     """Final validated JSON artifact written to output/."""
 
+    app_version: str = APP_VERSION
     mode: Literal["story", "script", "event_log"]
     language: str = "en"
     model: str
@@ -369,6 +372,7 @@ class FunctionalReduceModelResponse(BaseModel):
 class FunctionalReportOutput(FunctionalReduceModelResponse):
     """Final validated JSON report written to output/ in Functional mode."""
 
+    app_version: str = APP_VERSION
     analysis_type: Literal["functional"] = "functional"
     preset: str
     custom_prompt: str = ""

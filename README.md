@@ -108,6 +108,14 @@ Put images in `input/images/` and run:
 & $PY pipeline.py run --images ".\input\images" --mode story --reset
 ```
 
+## Versioning & Releases
+Every change carries a Semantic Version tracked in `VERSION`, `CHANGELOG.md`, CLI (`--version`), GUI Top App Bar, generated JSON/Markdown reports (`app_version`), and Git tags (`vX.Y.Z`):
+
+```powershell
+# Bump patch/minor/major, update CHANGELOG.md, commit, tag, and push to GitHub:
+& $PY scripts\bump_version.py patch -m "Describe your change" --push
+```
+
 ## Run Acceptance Tests
 ```powershell
 & $PY -m pytest -v

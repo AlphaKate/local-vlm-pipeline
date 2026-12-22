@@ -20,6 +20,19 @@ FUNCTIONAL_OBSERVATIONS_PATH = WORK_DIR / "functional_observations.jsonl"
 OUTPUT_DIR = BASE_DIR / "output"
 WEB_DIR = BASE_DIR / "web"
 RUNTIME_CONFIG_PATH = BASE_DIR / "config.json"
+VERSION_PATH = BASE_DIR / "VERSION"
+
+
+def get_app_version() -> str:
+    """Read semantic version from VERSION file (single source of truth)."""
+    if VERSION_PATH.is_file():
+        val = VERSION_PATH.read_text(encoding="utf-8").strip()
+        if val:
+            return val
+    return "0.0.0"
+
+
+APP_VERSION = get_app_version()
 
 # Local-only Ollama endpoint (never uploads frames to cloud)
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")

@@ -50,6 +50,9 @@ async function refreshState() {
   try {
     const data = await apiGet("/api/state");
     state.data = data;
+    if (data.version && $("versionBadge")) {
+      $("versionBadge").textContent = `v${data.version}`;
+    }
     renderHealth(data.health);
     populateControls(data);
     renderFilmstrip();

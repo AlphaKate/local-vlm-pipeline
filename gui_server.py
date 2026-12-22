@@ -13,6 +13,7 @@ from typing import Any
 from urllib.parse import unquote, urlparse
 
 from config import (
+    APP_VERSION,
     DEFAULT_GUI_HOST,
     DEFAULT_GUI_PORT,
     FRAMES_MANIFEST_PATH,
@@ -190,6 +191,7 @@ def _collect_state(ollama_url: str = OLLAMA_BASE_URL) -> dict[str, Any]:
                 continue
 
     return {
+        "version": APP_VERSION,
         "health": {
             "ollama_ok": ollama_ok,
             "ollama_url": ollama_url,

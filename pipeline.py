@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from config import (
+    APP_VERSION,
     DEFAULT_GUI_HOST,
     DEFAULT_GUI_PORT,
     DEFAULT_INTERVAL_SEC,
@@ -50,6 +51,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
     except ImportError:
         ytdlp_status = "NOT installed"
 
+    print(f"App version     : v{APP_VERSION}")
     print(f"Ollama endpoint : {client.base_url} (OK, strictly local)")
     print(f"Installed models: {models}")
     print(f"FFmpeg          : {ffmpeg or 'NOT FOUND'}")
@@ -257,7 +259,12 @@ def build_parser() -> argparse.ArgumentParser:
     cfg = load_runtime_config()
     parser = argparse.ArgumentParser(
         prog="pipeline.py",
-        description="Local VLM Pipeline (Storytelling default, Functional Visual Analytics + Tracking, and Material 3 GUI).",
+        description=f"Local VLM Pipeline v{APP_VERSION} (Storytelling default, Functional Visual Analytics + Tracking, and Material 3 GUI).",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"Local VLM Pipeline v{APP_VERSION}",
     )
     parser.add_argument(
         "--ollama-url",

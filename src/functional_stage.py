@@ -410,6 +410,7 @@ def render_functional_markdown(report: FunctionalReportOutput) -> str:
     lines = [
         f"# {report.title}",
         "",
+        f"- **App Version:** `v{report.app_version}`",
         f"- **Analysis Type:** `functional` (`{report.preset}`)",
         f"- **Model:** `{report.model}`",
         f"- **Frames Analyzed:** `{report.frame_count}`",

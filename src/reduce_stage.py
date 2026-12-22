@@ -78,6 +78,7 @@ def render_markdown(output: StructuredStoryOutput) -> str:
     lines: list[str] = [
         f"# {output.title}",
         "",
+        f"- **App Version:** `v{output.app_version}`",
         f"- **Mode:** `{output.mode}`",
         f"- **Language:** `{output.language}`",
         f"- **Model:** `{output.model}`",

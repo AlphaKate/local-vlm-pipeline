@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageDraw
 
-from config import DEFAULT_INTERVAL_SEC, find_ffmpeg
+from config import APP_VERSION, DEFAULT_INTERVAL_SEC, VERSION_PATH, find_ffmpeg
 from gui_server import create_server
 from src.functional_stage import (
     load_functional_observations,
@@ -453,9 +453,17 @@ def test_local_material3_gui_server_routes() -> None:
         with opener.open(f"http://127.0.0.1:{port}/api/state", timeout=5) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
             assert resp.status == 200
+            assert payload["version"] == APP_VERSION
             assert "config" in payload
             assert "presets" in payload
             assert "urban_traffic" in payload["presets"]
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_semantic_version_consistency() -> None:
+    file_ver = VERSION_PATH.read_text(encoding="utf-8").strip()
+    assert file_ver == APP_VERSION
+    parts = APP_VERSION.split(".")
+    assert len(parts) == 3 and all(p.isdigit() for p in parts)

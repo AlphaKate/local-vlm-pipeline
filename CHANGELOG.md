@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to **Local VLM Pipeline** are documented in this file.
+This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+
+## [v1.1.0] - 2026-12-22
+### Added
+- Centralized semantic versioning via `VERSION` file and `APP_VERSION` in `config.py`.
+- `CHANGELOG.md` tracking all releases and changes.
+- Automated version bump helper (`scripts/bump_version.py`) to increment `patch`/`minor`/`major`, update `CHANGELOG.md`, commit, and create annotated Git tags (`vX.Y.Z`).
+- `pipeline.py --version` CLI flag and version reporting in `pipeline.py check`.
+- `app_version` metadata stamped into all generated JSON & Markdown story and functional reports.
+- Live version badge (`v1.1.0`) displayed in the Material 3 GUI Top App Bar and `/api/state`.
+- Automated acceptance test validating version consistency across `VERSION`, CLI, outputs, and GUI API.
+
+## [v1.0.0] - 2026-12-22
+### Added
+- Initial 100% local Map-Reduce VLM pipeline on Ollama (`qwen2.5vl:3b` CPU-optimized default + `qwen3-vl:4b` support) with strict `localhost` privacy enforcement.
+- Stage 1 frame preparation (`prepare_frames.py`) with configurable 1-second default interval (`DEFAULT_INTERVAL_SEC = 1.0`), natural sorting, resizing, and FFmpeg video extraction.
+- Optional local YouTube clip downloader (`youtube_fetcher.py`) via `yt-dlp`.
+- Stage 2 idempotent/resumable Map (`work/observations.jsonl`) and Stage 3–4 English Reduce (`story`, `script`, `event_log`) with Pydantic-validated JSON + Markdown outputs.
+- Functional Visual Analytics (`functional_stage.py`) including **Urban Traffic Monitor** (vehicle/pedestrian counts, visible traffic violations, normalized `bbox_1000`, persistent cross-frame target vehicle tracking `TRK-N`) and custom functional prompts.
+- Local Google Material Design 3 HTML GUI (`gui_server.py`, `web/`) with interactive Canvas bounding-box & trajectory overlays and manual target vehicle pinning.
+- Automated acceptance test suite (`tests/test_acceptance.py`).
