@@ -41,7 +41,7 @@ def _load_run_bundle(
     meta: dict[str, Any] = {}
     if meta_path and meta_path.is_file():
         try:
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
         except Exception:
             meta = {}
 

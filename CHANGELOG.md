@@ -3,6 +3,10 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.4.1] - 2026-12-22
+### Fixed
+- Read `run_meta.json` with `utf-8-sig` in `src/export_pages.py` so both preserved videos display their exact titles and clickable YouTube source URLs cleanly on GitHub Pages.
+
 ## [v1.4.0] - 2026-12-22
 ### Added
 - Multi-video run archive (`work/runs/<run_id>/`) preserving all previously analyzed videos, frames, observations, and reports side-by-side without overwriting earlier runs.
