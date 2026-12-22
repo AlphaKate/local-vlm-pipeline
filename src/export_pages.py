@@ -159,8 +159,10 @@ def export_static_pages(
 
     html = (web_dir / "index.html").read_text(encoding="utf-8")
     html = html.replace('href="/assets/', 'href="./assets/').replace('src="/assets/', 'src="./assets/')
-    flag_script = '  <script>window.STATIC_SNAPSHOT = true;</script>\n  <script src="./assets/app.js"></script>'
-    html = html.replace('  <script src="./assets/app.js"></script>', flag_script)
+    html = html.replace('./assets/styles.css"', f'./assets/styles.css?v={APP_VERSION}"')
+    html = html.replace('./assets/app.js"', f'./assets/app.js?v={APP_VERSION}"')
+    flag_script = f'  <script>window.STATIC_SNAPSHOT = true;</script>\n  <script src="./assets/app.js?v={APP_VERSION}"></script>'
+    html = html.replace(f'  <script src="./assets/app.js?v={APP_VERSION}"></script>', flag_script)
     (docs_dir / "index.html").write_text(html, encoding="utf-8")
 
     shutil.copy2(web_dir / "styles.css", assets_dir / "styles.css")

@@ -3,6 +3,11 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.7.0] - 2026-12-22
+### Changed
+- Fixed mobile horizontal overflow caused by wide filmstrip and URL elements inside CSS Grid (`min-width: 0; max-width: 100vw; overflow-x: hidden`).
+- Locked the Frames Studio view into a single full-viewport (`100dvh`) layout on both iPhone Safari and desktop Static Viewer so the top bar, video selector + compact `YouTube ↗` button, flexible frame canvas, filmstrip, frame summary, and full-width bottom navigation all fit cleanly on screen with zero outer page scrolling.
+
 ## [v1.6.0] - 2026-12-22
 ### Added
 - Comprehensive English software architecture document (`ARCHITECTURE.md`) featuring Mermaid system architecture diagrams, end-to-end dynamic execution sequence diagram, cross-frame vehicle tracking state machine, crash-safe Resume flowchart, dual-mode live/static GUI routing diagram, Pydantic ER data model, and measured CPU latency benchmark chart.

@@ -63,6 +63,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   font-family: "Google Sans", "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -165,7 +171,9 @@ code, pre {
 .m3-panel-main {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Cards */
@@ -178,6 +186,8 @@ code, pre {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .m3-card--flush { padding: 0; overflow: hidden; gap: 0; }
@@ -459,6 +469,10 @@ code, pre {
   text-overflow: ellipsis;
 }
 
+.m3-source-link__short {
+  display: none;
+}
+
 .m3-tabs {
   display: flex;
   gap: 4px;
@@ -486,8 +500,83 @@ code, pre {
   color: var(--md-sys-color-on-primary-container);
 }
 
-.m3-tab-pane { display: none; flex-direction: column; gap: 16px; }
+.m3-tab-pane { display: none; flex-direction: column; gap: 12px; min-width: 0; max-width: 100%; }
 .m3-tab-pane.active { display: flex; }
+
+/* Desktop single-screen fit for Viewer tab */
+@media (min-width: 901px) {
+  body.static-viewer {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  body.static-viewer .m3-top-bar {
+    padding: 8px 20px;
+    flex: 0 0 auto;
+  }
+
+  body.static-viewer .m3-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding: 10px 20px 12px;
+    overflow: hidden;
+  }
+
+  body.static-viewer .m3-panel-main {
+    height: 100%;
+    min-height: 0;
+    gap: 10px;
+  }
+
+  body.static-viewer .m3-run-bar {
+    padding: 8px 14px;
+    flex: 0 0 auto;
+  }
+
+  body.static-viewer .m3-tabs {
+    flex: 0 0 auto;
+  }
+
+  body.static-viewer .m3-tab-pane.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body.static-viewer #tab-viewer .m3-card--flush {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  body.static-viewer #tab-viewer .m3-canvas-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  body.static-viewer #tab-viewer .m3-canvas-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  body.static-viewer #tab-viewer > .m3-card:not(.m3-card--flush) {
+    flex: 0 0 auto;
+    max-height: 140px;
+    padding: 10px 14px;
+    gap: 6px;
+    overflow-y: auto;
+  }
+
+  body.static-viewer #tab-insights > .m3-card,
+  body.static-viewer #tab-json > .m3-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
 
 /* Stage & Canvas */
 .m3-stage-toolbar {
@@ -681,21 +770,62 @@ body.static-viewer [data-mobile-view="config"] {
 }
 
 @media (max-width: 900px) {
+  /* Full-viewport zero-scroll mobile app frame (iPhone Safari 100dvh) */
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
   .m3-top-bar {
-    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-    flex-wrap: wrap;
+    flex: 0 0 auto;
+    padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
     gap: 8px;
   }
 
-  .m3-top-bar__trailing {
-    width: 100%;
-    justify-content: space-between;
+  .m3-top-bar .m3-body-small.subtle,
+  .m3-top-bar #privacyPill,
+  .m3-top-bar #ffmpegPill {
+    display: none;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .m3-title-large {
+    font-size: 0.98rem;
   }
 
   .m3-shell {
-    grid-template-columns: 1fr;
-    padding: 12px 12px calc(86px + env(safe-area-inset-bottom));
-    gap: 12px;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px calc(62px + env(safe-area-inset-bottom));
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .m3-panel-left,
+  .m3-panel-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .m3-panel-left {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Show one focused workspace pane at a time on mobile via Bottom Nav */
@@ -703,22 +833,196 @@ body.static-viewer [data-mobile-view="config"] {
   body:not([data-mobile-view="config"]) .m3-panel-left { display: none; }
   .m3-tabs { display: none; }
 
-  /* Prevent iOS Safari auto-zoom on input focus (>= 16px) & ensure 44px touch targets */
+  /* Compact single-row Video Selector + YouTube Link Pill */
+  .m3-run-bar {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 6px 8px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .m3-run-bar .mini-label {
+    display: none;
+  }
+
+  .m3-run-bar__select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .m3-run-bar__link {
+    flex: 0 0 auto;
+  }
+
+  .m3-source-link {
+    padding: 8px 10px;
+    min-height: 38px;
+    font-size: 0.76rem;
+  }
+
+  .m3-source-link__full {
+    display: none;
+  }
+
+  .m3-source-link__short {
+    display: inline;
+  }
+
+  .m3-tab-pane.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  /* Tab 1 (Frames): fit Image + Toolbar + Filmstrip + Summary inside 1 screen */
+  #tab-viewer .m3-card--flush {
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 12px;
+  }
+
+  #tab-viewer .m3-stage-toolbar {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #tab-viewer .m3-toolbar-group {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  #tab-viewer .m3-icon-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+
+  #tab-viewer .m3-btn--sm {
+    padding: 4px 10px;
+    min-height: 30px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  #tab-viewer .m3-title-small {
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  #tab-viewer .m3-toggle-chip {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  #tab-viewer .m3-canvas-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  #tab-viewer .m3-canvas-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  #tab-viewer .m3-filmstrip {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #tab-viewer .m3-thumb {
+    width: 72px;
+    border-radius: 8px;
+  }
+
+  #tab-viewer .m3-thumb img {
+    height: 40px;
+  }
+
+  #tab-viewer .m3-thumb__meta {
+    padding: 2px 4px;
+    font-size: 0.64rem;
+  }
+
+  /* Compact Frame Inspector card below canvas (never forces outer page scroll) */
+  #tab-viewer > .m3-card:not(.m3-card--flush) {
+    flex: 0 0 auto;
+    max-height: 108px;
+    padding: 8px 10px;
+    gap: 4px;
+    border-radius: 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #tab-viewer > .m3-card:not(.m3-card--flush) .m3-title-medium {
+    font-size: 0.8rem;
+  }
+
+  #tab-viewer .m3-inspector-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  #tab-viewer .m3-subcard {
+    padding: 6px 8px;
+    gap: 3px;
+  }
+
+  #tab-viewer .m3-body-small {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  /* Tab 2 (Insights) & Tab 3 (JSON): scroll cleanly inside card, fixed chrome outside */
+  #tab-insights > .m3-card,
+  #tab-json > .m3-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #tab-json .m3-code-box {
+    max-height: none;
+    flex: 1 1 auto;
+    font-size: 0.74rem;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus (>= 16px) */
   .m3-input,
   .m3-textarea,
   select.m3-input {
     font-size: 16px;
-    min-height: 44px;
+    min-height: 38px;
+    padding: 6px 10px;
   }
 
   .m3-btn,
   .m3-segmented__btn {
-    min-height: 44px;
+    min-height: 40px;
   }
 
   .m3-chip {
-    min-height: 36px;
-    padding: 6px 12px;
+    min-height: 32px;
+    padding: 4px 10px;
   }
 
   .m3-input--compact {
@@ -728,18 +1032,11 @@ body.static-viewer [data-mobile-view="config"] {
 
   .m3-card__header {
     flex-wrap: wrap;
-  }
-
-  .m3-canvas-wrap {
-    min-height: 240px;
-  }
-
-  .m3-filmstrip {
-    -webkit-overflow-scrolling: touch;
+    gap: 6px;
   }
 
   .m3-snackbar {
-    bottom: calc(82px + env(safe-area-inset-bottom));
+    bottom: calc(68px + env(safe-area-inset-bottom));
     max-width: calc(100vw - 24px);
   }
 
@@ -749,10 +1046,11 @@ body.static-viewer [data-mobile-view="config"] {
     left: 0;
     right: 0;
     bottom: 0;
+    width: 100%;
     z-index: 50;
     background: var(--md-sys-color-surface);
     border-top: 1px solid var(--md-sys-color-outline-variant);
-    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    padding: 4px 8px calc(6px + env(safe-area-inset-bottom));
     justify-content: space-around;
     box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
   }
@@ -765,14 +1063,14 @@ body.static-viewer [data-mobile-view="config"] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    padding: 6px 4px;
-    border-radius: 14px;
-    font-size: 0.72rem;
+    gap: 2px;
+    padding: 4px 4px;
+    border-radius: 12px;
+    font-size: 0.7rem;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    min-height: 48px;
+    min-height: 46px;
   }
 
   .m3-bottom-nav__item.active {
