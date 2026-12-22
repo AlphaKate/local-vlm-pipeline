@@ -62,7 +62,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
 
 def _cmd_gui(args: argparse.Namespace) -> int:
-    serve_gui(host=args.host, port=args.port, ollama_url=args.ollama_url)
+    serve_gui(host=args.host, port=args.port, ollama_url=args.ollama_url, pin=args.pin)
     return 0
 
 
@@ -279,8 +279,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     # gui
     p_gui = sub.add_parser("gui", help="Launch the local Google Material 3 HTML web GUI.")
-    p_gui.add_argument("--host", default=DEFAULT_GUI_HOST)
+    p_gui.add_argument("--host", default=DEFAULT_GUI_HOST, help="Bind host (use 0.0.0.0 for LAN/iPhone access)")
     p_gui.add_argument("--port", type=int, default=DEFAULT_GUI_PORT)
+    p_gui.add_argument("--pin", default=None, help="Optional PIN passcode to protect remote/LAN access")
     p_gui.set_defaults(func=_cmd_gui)
 
     # fetch-youtube

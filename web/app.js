@@ -470,21 +470,27 @@ function setupCanvasPinning() {
     }
   });
 
-  canvas.addEventListener("mousedown", (e) => {
+  canvas.addEventListener("pointerdown", (e) => {
     if (!state.pinMode) return;
+    e.preventDefault();
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
     const rect = canvas.getBoundingClientRect();
     state.dragStart = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     state.dragCurrent = { ...state.dragStart };
   });
 
-  canvas.addEventListener("mousemove", (e) => {
+  canvas.addEventListener("pointermove", (e) => {
     if (!state.pinMode || !state.dragStart) return;
+    e.preventDefault();
     const rect = canvas.getBoundingClientRect();
-    state.dragCurrent = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    state.dragCurrent = {
+      x: Math.max(0, Math.min(canvas.width, e.clientX - rect.left)),
+      y: Math.max(0, Math.min(canvas.height, e.clientY - rect.top)),
+    };
     drawOverlay();
   });
 
-  window.addEventListener("mouseup", () => {
+  const finishDrag = () => {
     if (!state.pinMode || !state.dragStart || !state.dragCurrent) return;
     const x1 = Math.round((Math.min(state.dragStart.x, state.dragCurrent.x) / canvas.width) * 1000);
     const y1 = Math.round((Math.min(state.dragStart.y, state.dragCurrent.y) / canvas.height) * 1000);
@@ -511,14 +517,18 @@ function setupCanvasPinning() {
         bbox_1000: [x1, y1, x2, y2],
       });
       renderPinnedTargets();
-      showSnackbar(`Pinned ${tid} on frame ${frame.frame_id}. Click 'Run Local Analysis' to track across frames.`);
+      showSnackbar(`Pinned ${tid} on frame ${frame.frame_id}. Tap Setup → Run Local Analysis to track.`);
     }
 
     state.pinMode = false;
     $("btnPinMode").classList.remove("active");
     canvas.classList.remove("drawing");
     drawOverlay();
-  });
+  };
+
+  canvas.addEventListener("pointerup", finishDrag);
+  canvas.addEventListener("pointercancel", finishDrag);
+  window.addEventListener("pointerup", finishDrag);
 }
 
 /* ---------- Reports & Analytics Dashboard ---------- */
@@ -763,10 +773,25 @@ function collectRunPayload() {
 
 /* ---------- Navigation & Events ---------- */
 
+function activateMobileView(viewName) {
+  document.body.dataset.mobileView = viewName;
+  document.querySelectorAll("#mobileBottomNav .m3-bottom-nav__item").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mobileView === viewName);
+  });
+  if (viewName !== "config") {
+    activateTab(viewName);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function activateTab(tabName) {
   document.querySelectorAll(".m3-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
   document.querySelectorAll(".m3-tab-pane").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
-  if (tabName === "viewer") setTimeout(drawOverlay, 50);
+  document.body.dataset.mobileView = tabName;
+  document.querySelectorAll("#mobileBottomNav .m3-bottom-nav__item").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mobileView === tabName);
+  });
+  if (tabName === "viewer") setTimeout(drawOverlay, 60);
 }
 
 function bindEvents() {
@@ -776,9 +801,16 @@ function bindEvents() {
     html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
   });
 
-  // Tabs
+  // Tabs & Mobile Bottom Nav
   document.querySelectorAll(".m3-tab").forEach((t) => {
     t.addEventListener("click", () => activateTab(t.dataset.tab));
+  });
+  document.querySelectorAll("#mobileBottomNav .m3-bottom-nav__item").forEach((b) => {
+    b.addEventListener("click", () => activateMobileView(b.dataset.mobileView));
+  });
+  document.body.dataset.mobileView = "viewer";
+  document.querySelectorAll("#mobileBottomNav .m3-bottom-nav__item").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mobileView === "viewer");
   });
 
   // Segmented controls

@@ -3,6 +3,13 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.2.0] - 2026-12-22
+### Added
+- Mobile & iPhone Safari UX optimization: Material 3 bottom navigation bar (`Setup`, `Frames`, `Insights`, `JSON`), safe-area insets for iPhone notch/home bar, 44px touch targets, 16px inputs to prevent iOS auto-zoom, and "Add to Home Screen" web-app meta tags.
+- Unified Pointer Events (`pointerdown`/`pointermove`/`pointerup` + `touch-action: none`) for finger-drag target vehicle pinning directly on iPhone Safari.
+- Optional `--pin` passcode protection with Material 3 unlock screen and `HttpOnly` session cookie for safe LAN or remote tunnel testing from mobile devices.
+- Automatic LAN IP URL display when launching `pipeline.py gui --host 0.0.0.0`.
+
 ## [v1.1.0] - 2026-12-22
 ### Added
 - Centralized semantic versioning via `VERSION` file and `APP_VERSION` in `config.py`.

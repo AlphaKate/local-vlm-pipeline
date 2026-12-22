@@ -481,6 +481,7 @@ code, pre {
 #overlayCanvas.drawing {
   pointer-events: auto;
   cursor: crosshair;
+  touch-action: none;
 }
 
 .m3-empty-state {
@@ -611,3 +612,109 @@ code, pre {
 }
 
 .m3-snackbar.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* Material 3 Mobile Bottom Navigation Bar + iPhone Safari Optimizations */
+.m3-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .m3-top-bar {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .m3-top-bar__trailing {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .m3-shell {
+    grid-template-columns: 1fr;
+    padding: 12px 12px calc(86px + env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+
+  /* Show one focused workspace pane at a time on mobile via Bottom Nav */
+  body[data-mobile-view="config"] .m3-panel-main { display: none; }
+  body:not([data-mobile-view="config"]) .m3-panel-left { display: none; }
+  .m3-tabs { display: none; }
+
+  /* Prevent iOS Safari auto-zoom on input focus (>= 16px) & ensure 44px touch targets */
+  .m3-input,
+  .m3-textarea,
+  select.m3-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .m3-btn,
+  .m3-segmented__btn {
+    min-height: 44px;
+  }
+
+  .m3-chip {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+
+  .m3-input--compact {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .m3-card__header {
+    flex-wrap: wrap;
+  }
+
+  .m3-canvas-wrap {
+    min-height: 240px;
+  }
+
+  .m3-filmstrip {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .m3-snackbar {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+  }
+
+  .m3-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--md-sys-color-surface);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .m3-bottom-nav__item {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 14px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 48px;
+  }
+
+  .m3-bottom-nav__item.active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+}

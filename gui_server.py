@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import mimetypes
+import socket
 import threading
 import traceback
 from http import HTTPStatus
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from config import (
     APP_VERSION,
@@ -358,13 +361,85 @@ def _execute_full_run(params: dict[str, Any], ollama_url: str = OLLAMA_BASE_URL)
     return {"analysis_type": "story", "output_name": out_name}
 
 
+_PIN_GATE_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Local VLM Studio — Unlock</title>
+  <style>
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#f0f4f9; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:#1f1f1f; padding:20px; }
+    .card { width:100%; max-width:360px; background:#fff; border-radius:20px; padding:24px; box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+    h1 { margin:0 0 6px; font-size:1.25rem; }
+    p { margin:0 0 18px; font-size:0.88rem; color:#5f6368; }
+    input { width:100%; box-sizing:border-box; padding:12px 14px; font-size:16px; border:1px solid #c4c7c5; border-radius:12px; margin-bottom:12px; }
+    button { width:100%; padding:12px; font-size:16px; font-weight:600; border:0; border-radius:999px; background:#0b57d0; color:#fff; cursor:pointer; }
+    .err { color:#b3261e; font-size:0.82rem; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <form class="card" method="POST" action="/auth">
+    <h1>Local VLM Studio</h1>
+    <p>Enter your session PIN to access this private local studio.</p>
+    {ERROR}
+    <input name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter PIN" autofocus required />
+    <button type="submit">Unlock</button>
+  </form>
+</body>
+</html>
+"""
+
+
+def _detect_lan_ips() -> list[str]:
+    """Return local IPv4 addresses reachable on the LAN (best-effort)."""
+    ips: list[str] = []
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            sock.connect(("10.255.255.255", 1))
+            ip = sock.getsockname()[0]
+            if ip and not ip.startswith("127."):
+                ips.append(ip)
+        finally:
+            sock.close()
+    except OSError:
+        pass
+    return ips
+
+
 class LocalGuiHandler(BaseHTTPRequestHandler):
     """HTTP handler serving the Material 3 GUI and local JSON API."""
 
     ollama_url: str = OLLAMA_BASE_URL
+    access_pin: str | None = None
 
     def log_message(self, format: str, *args) -> None:  # noqa: A002
         return  # Keep terminal output clean
+
+    def _is_authorized(self) -> bool:
+        if not self.access_pin:
+            return True
+        header_pin = self.headers.get("X-App-Pin", "")
+        if header_pin and hmac.compare_digest(header_pin, self.access_pin):
+            return True
+        cookie_hdr = self.headers.get("Cookie", "")
+        if cookie_hdr:
+            jar = SimpleCookie()
+            jar.load(cookie_hdr)
+            morsel = jar.get("vlm_pin")
+            if morsel and hmac.compare_digest(morsel.value, self.access_pin):
+                return True
+        return False
+
+    def _send_pin_gate(self, error: str = "") -> None:
+        err_html = f'<div class="err">{error}</div>' if error else ""
+        body = _PIN_GATE_HTML.replace("{ERROR}", err_html).encode("utf-8")
+        self.send_response(HTTPStatus.UNAUTHORIZED if error else HTTPStatus.OK)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
 
     def _send_json(self, data: Any, status: int = HTTPStatus.OK) -> None:
         raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -407,6 +482,13 @@ class LocalGuiHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
+        if not self._is_authorized():
+            if path.startswith("/api/"):
+                self._send_json({"error": "PIN required"}, status=HTTPStatus.UNAUTHORIZED)
+            else:
+                self._send_pin_gate()
+            return
+
         if path in {"/", "/index.html"}:
             self._send_file(WEB_DIR / "index.html")
             return
@@ -444,6 +526,24 @@ class LocalGuiHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
+        if path == "/auth" and self.access_pin:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(max(0, length)).decode("utf-8", errors="replace")
+            form = parse_qs(raw)
+            submitted = (form.get("pin") or [""])[0].strip()
+            if hmac.compare_digest(submitted, self.access_pin):
+                self.send_response(HTTPStatus.SEE_OTHER)
+                self.send_header("Set-Cookie", f"vlm_pin={self.access_pin}; Path=/; HttpOnly; SameSite=Lax")
+                self.send_header("Location", "/")
+                self.end_headers()
+            else:
+                self._send_pin_gate("Incorrect PIN. Please try again.")
+            return
+
+        if not self._is_authorized():
+            self._send_json({"error": "PIN required"}, status=HTTPStatus.UNAUTHORIZED)
+            return
+
         try:
             body = self._read_json_body()
         except Exception as exc:
@@ -478,6 +578,7 @@ def create_server(
     host: str = DEFAULT_GUI_HOST,
     port: int = DEFAULT_GUI_PORT,
     ollama_url: str = OLLAMA_BASE_URL,
+    pin: str | None = None,
 ) -> ThreadingHTTPServer:
     ensure_directories()
 
@@ -485,6 +586,7 @@ def create_server(
         pass
 
     BoundHandler.ollama_url = ollama_url
+    BoundHandler.access_pin = pin.strip() if pin else None
     return ThreadingHTTPServer((host, port), BoundHandler)
 
 
@@ -492,9 +594,15 @@ def serve_gui(
     host: str = DEFAULT_GUI_HOST,
     port: int = DEFAULT_GUI_PORT,
     ollama_url: str = OLLAMA_BASE_URL,
+    pin: str | None = None,
 ) -> None:
-    server = create_server(host=host, port=port, ollama_url=ollama_url)
-    print(f"[gui] Local VLM Studio running at http://{host}:{port} (100% local)", flush=True)
+    server = create_server(host=host, port=port, ollama_url=ollama_url, pin=pin)
+    print(f"[gui] Local VLM Studio v{APP_VERSION} running on http://127.0.0.1:{port}", flush=True)
+    if host == "0.0.0.0":
+        for ip in _detect_lan_ips():
+            print(f"[gui] LAN / iPhone URL (same Wi-Fi): http://{ip}:{port}", flush=True)
+    if pin:
+        print("[gui] PIN lock enabled for remote/LAN access.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

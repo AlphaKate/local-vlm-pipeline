@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import threading
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -467,3 +468,29 @@ def test_semantic_version_consistency() -> None:
     assert file_ver == APP_VERSION
     parts = APP_VERSION.split(".")
     assert len(parts) == 3 and all(p.isdigit() for p in parts)
+
+
+def test_gui_server_pin_protection() -> None:
+    server = create_server(host="127.0.0.1", port=0, pin="4321")
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        # Without PIN, /api/state must return 401
+        with pytest.raises(urllib.error.HTTPError) as exc_info:
+            opener.open(f"http://127.0.0.1:{port}/api/state", timeout=5)
+        assert exc_info.value.code == 401
+
+        # With valid X-App-Pin header, /api/state succeeds
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/state",
+            headers={"X-App-Pin": "4321"},
+        )
+        with opener.open(req, timeout=5) as resp:
+            assert resp.status == 200
+            data = json.loads(resp.read().decode("utf-8"))
+            assert data["version"] == APP_VERSION
+    finally:
+        server.shutdown()
+        server.server_close()
