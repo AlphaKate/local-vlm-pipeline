@@ -34,6 +34,7 @@ from config import (
     load_runtime_config,
     save_runtime_config,
 )
+from src.export_pages import RUNS_DIR, list_archived_runs
 from src.functional_stage import (
     FUNCTIONAL_PRESETS,
     load_functional_observations,
@@ -207,6 +208,7 @@ def _collect_state(ollama_url: str = OLLAMA_BASE_URL) -> dict[str, Any]:
             "videos": videos,
             "images_count": images_count,
         },
+        "runs": list_archived_runs(),
         "manifest": manifest,
         "story_observations": story_obs,
         "functional_observations": func_obs,
@@ -504,6 +506,24 @@ class LocalGuiHandler(BaseHTTPRequestHandler):
             if target:
                 self._send_file(target)
                 return
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        if path.startswith("/runs/"):
+            # /runs/<run_id>/frames/<file> or /runs/<run_id>/outputs/<file>
+            parts = [p for p in path[len("/runs/") :].split("/") if p]
+            if len(parts) == 3 and parts[1] in {"frames", "outputs"}:
+                run_name = Path(unquote(parts[0])).name
+                sub_dir = "frames" if parts[1] == "frames" else "output"
+                base = (RUNS_DIR / run_name / sub_dir).resolve()
+                try:
+                    base.relative_to(RUNS_DIR.resolve())
+                except ValueError:
+                    self.send_error(HTTPStatus.NOT_FOUND)
+                    return
+                target = _safe_child(base, parts[2])
+                if target:
+                    self._send_file(target)
+                    return
             self.send_error(HTTPStatus.NOT_FOUND)
             return
         if path == "/api/state":

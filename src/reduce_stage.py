@@ -34,7 +34,7 @@ You are a disciplined English story & script synthesizer working strictly from v
 Hard Grounding Rules:
 1. Write all output in clear, natural English.
 2. NEVER invent objects, people, locations, actions, or visible text that do not appear in the provided observations.jsonl records.
-3. Every scene must reference the exact source frame_ids that support it.
+3. Group sequential frames into 3 to 5 concise chronological scenes (do NOT output one separate scene per frame when there are more than 6 frames), and reference the exact source frame_ids that support each scene.
 4. "grounded_entities" must list ONLY subjects/objects explicitly present in the observations.
 5. "grounded_visible_text" must list ONLY exact strings present in the observations' visible_text fields (empty list if none).
 6. If you make ANY interpretive leap, inferred motive, or narrative bridge not directly observed, you MUST list it explicitly in "speculations" and mark it as [Speculation] in the text.
@@ -54,23 +54,22 @@ def _format_timestamp(sec: float | None) -> str | None:
 
 
 def _format_observations_for_prompt(records: list[ObservationRecord]) -> str:
-    compact = []
+    lines: list[str] = []
     for rec in records:
-        ts_formatted = [_format_timestamp(t) for t in rec.timestamps_sec if t is not None]
-        compact.append(
-            {
-                "frame_ids": rec.frame_ids,
-                "timestamps": ts_formatted,
-                "setting": rec.setting,
-                "subjects": rec.subjects,
-                "objects": rec.objects,
-                "actions": rec.actions,
-                "visible_text": rec.visible_text,
-                "factual_summary": rec.factual_summary,
-                "uncertainties": rec.uncertainties,
-            }
-        )
-    return json.dumps(compact, indent=2, ensure_ascii=False)
+        fids = ",".join(rec.frame_ids)
+        ts_list = [_format_timestamp(t) for t in rec.timestamps_sec if t is not None]
+        ts = f" @{ts_list[0]}" if ts_list else ""
+        parts = [f"[{fids}{ts}] {rec.factual_summary}"]
+        if rec.visible_text:
+            parts.append(f"text={rec.visible_text}")
+        if rec.subjects:
+            parts.append(f"subjects={rec.subjects}")
+        if rec.objects:
+            parts.append(f"objects={rec.objects}")
+        if rec.actions:
+            parts.append(f"actions={rec.actions}")
+        lines.append(" | ".join(parts))
+    return "\n".join(lines)
 
 
 def render_markdown(output: StructuredStoryOutput) -> str:
@@ -173,7 +172,7 @@ def run_reduce_stage(
         response_model=ReduceModelResponse,
         image_paths=None,
         temperature=temperature,
-        num_predict=3072,
+        num_predict=1024,
     )
 
     final_output = StructuredStoryOutput(

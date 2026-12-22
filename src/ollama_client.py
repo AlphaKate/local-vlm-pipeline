@@ -184,6 +184,10 @@ class LocalOllamaClient:
                 return parsed, round(time.perf_counter() - start, 2)
             except ValidationError as exc:
                 last_error = exc
+                print(
+                    f"[ollama] Attempt {attempt + 1}/{max_retries + 1} validation failed ({str(exc).splitlines()[0]})",
+                    flush=True,
+                )
                 if attempt < max_retries:
                     if not content:
                         # Empty content usually means thinking exhausted num_predict; retry cleanly with larger budget

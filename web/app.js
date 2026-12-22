@@ -5,6 +5,7 @@ const IS_STATIC = Boolean(window.STATIC_SNAPSHOT);
 const state = {
   data: null,
   staticMode: IS_STATIC,
+  activeRunId: null,
   sourceType: "video",
   analysisType: "story",
   storyMode: "story",
@@ -47,13 +48,70 @@ async function apiPost(url, payload) {
   return data;
 }
 
+function getActiveRun() {
+  const runs = (state.data && state.data.runs) || [];
+  if (!runs.length) return null;
+  if (state.activeRunId) {
+    const found = runs.find((r) => r.run_id === state.activeRunId);
+    if (found) return found;
+  }
+  return runs[0];
+}
+
 function frameImgUrl(frame) {
+  const run = getActiveRun();
+  const ver = (frame.sha256 || "").slice(0, 6);
+  if (run) {
+    const prefix = state.staticMode ? "./runs" : "/runs";
+    return `${prefix}/${encodeURIComponent(run.run_id)}/frames/${frame.file}?v=${ver}`;
+  }
   const base = state.staticMode ? "./frames" : "/frames";
-  return `${base}/${frame.file}?v=${(frame.sha256 || "").slice(0, 6)}`;
+  return `${base}/${frame.file}?v=${ver}`;
 }
 
 function outputFileUrl(jsonFile) {
+  const run = getActiveRun();
+  if (run) {
+    const prefix = state.staticMode ? "./runs" : "/runs";
+    return `${prefix}/${encodeURIComponent(run.run_id)}/outputs/${jsonFile}`;
+  }
   return state.staticMode ? `./data/outputs/${jsonFile}` : `/api/output/${jsonFile}`;
+}
+
+function renderRunSelector() {
+  const runs = (state.data && state.data.runs) || [];
+  const bar = $("runBar");
+  const sel = $("runSelect");
+  const linkWrap = $("sourceUrlWrap");
+  const linkEl = $("sourceUrlLink");
+  const linkTxt = $("sourceUrlText");
+
+  if (!runs.length) {
+    bar.classList.add("hidden");
+    return;
+  }
+
+  bar.classList.remove("hidden");
+  sel.innerHTML = "";
+  runs.forEach((r) => {
+    const opt = document.createElement("option");
+    opt.value = r.run_id;
+    const fc = (r.manifest && r.manifest.frame_count) || 0;
+    opt.textContent = `${r.title} (${fc} frames @ ${r.interval_sec || 1}s)`;
+    sel.appendChild(opt);
+  });
+
+  const active = getActiveRun();
+  state.activeRunId = active.run_id;
+  sel.value = active.run_id;
+
+  if (active.source_url) {
+    linkWrap.classList.remove("hidden");
+    linkEl.href = active.source_url;
+    linkTxt.textContent = active.source_url;
+  } else {
+    linkWrap.classList.add("hidden");
+  }
 }
 
 /* ---------- State Hydration ---------- */
@@ -81,9 +139,11 @@ async function refreshState() {
     }
     renderHealth(data.health);
     populateControls(data);
+    renderRunSelector();
     renderFilmstrip();
     renderCurrentFrame();
-    renderOutputsSelector(data.outputs);
+    const activeRun = getActiveRun();
+    renderOutputsSelector(activeRun ? activeRun.outputs : data.outputs);
     renderJobStatus(data.job);
 
     if (!state.staticMode && data.job && data.job.running) {
@@ -212,16 +272,20 @@ function syncIntervalChips(val) {
 /* ---------- Frame Filmstrip & Interactive Canvas Overlay ---------- */
 
 function getFrames() {
+  const run = getActiveRun();
+  if (run && run.manifest && run.manifest.frames) return run.manifest.frames;
   return (state.data && state.data.manifest && state.data.manifest.frames) || [];
 }
 
 function getFuncObsForFrame(frameId) {
-  const list = (state.data && state.data.functional_observations) || [];
+  const run = getActiveRun();
+  const list = (run ? run.functional_observations : (state.data && state.data.functional_observations)) || [];
   return list.find((r) => r.frame_id === frameId) || null;
 }
 
 function getStoryObsForFrame(frameId) {
-  const list = (state.data && state.data.story_observations) || [];
+  const run = getActiveRun();
+  const list = (run ? run.story_observations : (state.data && state.data.story_observations)) || [];
   return list.find((r) => (r.frame_ids || []).includes(frameId)) || null;
 }
 
@@ -347,7 +411,8 @@ function drawOverlay() {
 
     // 3. Tracked Targets + Historical Trajectory Polyline across earlier frames
     if (showTracks) {
-      const allFunc = (state.data && state.data.functional_observations) || [];
+      const activeRun = getActiveRun();
+      const allFunc = (activeRun ? activeRun.functional_observations : (state.data && state.data.functional_observations)) || [];
       const activeIds = new Set((fObs.tracked_targets || []).map((t) => t.track_id));
 
       activeIds.forEach((tid) => {
@@ -952,6 +1017,17 @@ function bindEvents() {
     } catch (err) {
       showSnackbar(err.message);
     }
+  });
+
+  $("runSelect").addEventListener("change", (e) => {
+    state.activeRunId = e.target.value;
+    state.currentFrameIdx = 0;
+    state.selectedTrackId = null;
+    renderRunSelector();
+    renderFilmstrip();
+    renderCurrentFrame();
+    const activeRun = getActiveRun();
+    renderOutputsSelector(activeRun ? activeRun.outputs : []);
   });
 
   $("outputSelect").addEventListener("change", (e) => loadSelectedReport(e.target.value));

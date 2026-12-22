@@ -534,6 +534,7 @@ def test_export_static_pages_snapshot(tmp_path: Path) -> None:
         story_obs_path=tmp_path / "none.jsonl",
         func_obs_path=obs_path,
         output_dir=out_dir,
+        runs_dir=tmp_path / "empty_runs",
     )
 
     assert (docs_dir / ".nojekyll").is_file()

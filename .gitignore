@@ -12,6 +12,7 @@ input/images/*
 !input/images/.gitkeep
 work/frames/*
 !work/frames/.gitkeep
+work/runs/
 work/*.json
 work/*.jsonl
 output/*

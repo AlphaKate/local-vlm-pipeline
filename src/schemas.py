@@ -120,13 +120,13 @@ class ObservationRecord(MapModelResponse):
 
 
 class SceneBeat(BaseModel):
-    scene_number: int = Field(..., ge=1)
-    frame_ids: list[str] = Field(..., min_length=1)
+    scene_number: int = Field(default=1, ge=1)
+    frame_ids: list[str] = Field(default_factory=list)
     time_range: str | None = Field(
         default=None, description="Formatted timestamp range if available, e.g. 00:00-00:06"
     )
-    heading: str
-    text: str = Field(..., description="Scene narrative, narration line, or factual log entry")
+    heading: str = Field(default="Scene")
+    text: str = Field(default="", description="Scene narrative, narration line, or factual log entry")
     observed_elements: list[str] = Field(
         default_factory=list,
         description="Observed subjects/objects/text from observations.jsonl used in this scene",
@@ -141,10 +141,10 @@ class SceneBeat(BaseModel):
 class ReduceModelResponse(BaseModel):
     """Structured English output produced by the Reduce stage."""
 
-    title: str
-    summary: str = Field(..., description="Short 2-4 sentence grounded overview in English")
+    title: str = Field(default="Visual Sequence Summary")
+    summary: str = Field(default="", description="Short 2-4 sentence grounded overview in English")
     narrative: str = Field(
-        ...,
+        default="",
         description="Full cohesive English output matching the requested mode (story, script, or event_log)",
     )
     scenes: list[SceneBeat] = Field(default_factory=list)

@@ -3,6 +3,12 @@
 All notable changes to **Local VLM Pipeline** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [v1.4.0] - 2026-12-22
+### Added
+- Multi-video run archive (`work/runs/<run_id>/`) preserving all previously analyzed videos, frames, observations, and reports side-by-side without overwriting earlier runs.
+- Material 3 **Analyzed Video** selector bar and clickable **Source Video Link** (YouTube URL) displayed directly in both the local GUI and GitHub Pages Results Viewer.
+- Added full 1fps (17-frame) local analysis of YouTube Short `UvQiPkycrBs` alongside the preserved Crossroads Traffic Aerial View run (`Mp6klx9oeZs`).
+
 ## [v1.3.0] - 2026-12-22
 ### Added
 - Static Results Viewer mode for GitHub Pages (`src/export_pages.py` and `pipeline.py export-pages`) exporting `docs/` with relative asset paths, `.nojekyll`, frames, observations, and validated JSON reports.

@@ -232,6 +232,21 @@
 
     <!-- Right Interactive Stage & Results Workspace -->
     <section class="m3-panel-main">
+      <!-- Video / Run Selector + Clickable YouTube Source URL Bar -->
+      <div id="runBar" class="m3-run-bar hidden">
+        <div class="m3-run-bar__select">
+          <label for="runSelect" class="mini-label">Analyzed Video</label>
+          <select id="runSelect" class="m3-input"></select>
+        </div>
+        <div id="sourceUrlWrap" class="m3-run-bar__link hidden">
+          <span class="mini-label">Source Video Link</span>
+          <a id="sourceUrlLink" href="#" target="_blank" rel="noopener noreferrer" class="m3-source-link">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            <span id="sourceUrlText"></span>
+          </a>
+        </div>
+      </div>
+
       <!-- Material 3 Primary Tabs -->
       <nav class="m3-tabs" role="tablist">
         <button class="m3-tab active" data-tab="viewer">Frame &amp; Tracking Studio</button>
